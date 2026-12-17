@@ -20,8 +20,9 @@ configuration artifact; keep its positive and rejection assertions unchanged.
 The existing local>edithatogo/renovate-config alias is valid on GitHub; use the
 explicit github> spelling of the same preset. Keep all Cargo, toolchain, schema,
 workflow, fixture and consumer bytes unchanged. Retain .github/dependabot.yml and
-the currently open Dependabot PRs. Provider extraction, actual qualified updates
-and later individual dispositions remain independent retirement requirements.
+the currently open Dependabot PRs. A successful first hosted run, appropriate provider extraction and later
+individual dispositions remain independent retirement requirements. Any actual
+dependency update still needs its applicable native qualification.
 
 ## Validation and receiving conditions
 
@@ -54,3 +55,24 @@ Record commands, exit codes, exact source identities and limitations in validati
 The generated evidence.md links that record. No mail, source acquisition, cloud
 application access, publication, model execution or scientific claim is authorized
 by this maintenance change. No provider/account setting or permission is changed.
+
+## Hook coverage follow-up after admission
+
+PR #1 was received at `cc1ed954ea688a63cb564a37bdba8b12602ff414` after
+all three applicable native checks passed on the exact corrected candidate. Its
+receiving tree matches that reviewed source. This follow-up keeps T00b.01 in
+progress and records the admission without promoting runtime or release work.
+
+The current `.pre-commit-config.yaml` pins gitleaks at `v8.30.1` and
+pre-commit-hooks at `v6.0.0`. That optional manager needs an explicit opt-in;
+the canonical preset alone does not enable it. Enable the manager and add a
+manager-specific rule setting both `automerge` and `platformAutomerge` false.
+The existing pins remain unchanged, and any future hook update is a separately
+reviewed proposal. Observe both hooks in a later hosted inventory before claiming
+that coverage. No successful first run is inferred from the configuration file.
+
+The old updater covers GitHub Actions only. Current action references and the
+explicit central privacy-pin qualification boundary still need source-to-provider
+matching before retirement. Dependabot PRs #30 and #31 retain their individual
+disposition requirements; neither is closed or silently discarded here. A merged
+replacement dependency update is not an added universal admission condition.
