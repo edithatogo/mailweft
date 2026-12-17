@@ -1,5 +1,6 @@
 {
   "task": "T00b.01",
+  "evidence_scope": "The root task, source_base, configuration_blob and unchanged_inputs describe the retained T00b.01 snapshot. Current T00b.02 Actions changes and qualification are recorded under actions_followup; the root workflow-unchanged statement does not apply to that follow-up.",
   "state": "actions_prerequisites_locally_validated_native_and_coverage_pending",
   "source_base": "74274a6d037558b4c99fc987686808bcd094ad7c",
   "prior_onboarding": "875b21da66d16566a4cb8a52bdc0f88c676bb127",
