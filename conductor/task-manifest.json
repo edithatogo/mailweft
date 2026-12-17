@@ -3606,7 +3606,7 @@
       "id": "T00b.01",
       "track": "00_dependency_maintenance",
       "title": "Continue canonical Renovate onboarding with bounded maintenance evidence",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [],
       "allowed_paths": [
         "renovate.json",
@@ -3652,8 +3652,8 @@
       ],
       "lane": "core",
       "implementation": {
-        "summary": "Canonical configuration was admitted through PR1 at cc1ed954ea688a63cb564a37bdba8b12602ff414 after all three exact-head planning/privacy checks passed on 0f30e004bfdde3d583e699d9e07c8b4d24c3d291; the receiving tree is identical. This follow-up enables detection of the two existing pre-commit repositories with both automerge flags false. All hook pins and application, dependency, workflow and original task bytes are retained.",
-        "remaining": "Qualify this hook-manager configuration through its own local and fresh native planning/privacy gates; then observe a successful hosted Renovate run with all appropriate extraction, including both hooks. No actual hook update, Rust/Rust4PM/runtime acceptance or release is claimed. Existing dependency-security and quick-xml release holds remain open. Dependabot and PR30/31 remain until separate replacement coverage and individual dispositions are qualified.",
+        "summary": "Canonical configuration was admitted through PR1 at cc1ed954ea688a63cb564a37bdba8b12602ff414, then the hook manager through PR34 at 51aeae3a6d4dd4aed0c812c25bd99de4f034dc57. Each exact candidate passed all three applicable planning/privacy checks and its receiving tree matched. Dashboard33 at 2026-12-17T02:43:54Z observes all supported version-addressable declarations, including both unchanged hooks, in 35 declarations across 11 files and six managers; no warning section appears. The current automatic Action references were separately qualified by T00b.02. Configuration admission and appropriate first-run coverage are now evidenced.",
+        "remaining": "No remaining T00b.01 configuration-admission acceptance. Dependabot retirement is separately assigned to T00b.03. No actual hook upgrade, all-tool coverage, application/model completion or release acceptance is inferred; the independent dependency-security and quick-xml release holds remain open.",
         "files": [
           "renovate.json",
           "conductor/tracks/00_dependency_maintenance/spec.md",
@@ -3674,7 +3674,10 @@
           "https://github.com/edithatogo/mailweft/actions/runs/49379608263/job/151974353987",
           "https://github.com/edithatogo/mailweft/actions/runs/49946209706/job/153946461839",
           "https://github.com/edithatogo/mailweft/actions/runs/49946209705/job/153946461784",
-          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/bf8b44c0847fa103010daa72654b691537ebd19f"
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/bf8b44c0847fa103010daa72654b691537ebd19f",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/41fb6a80bb47e725f3fd140f6996fdc8ac2e4197",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/7dd9d176f97d298264fd819093e32db426f398a3",
+          "https://github.com/edithatogo/mailweft/issues/33"
         ]
       }
     },
@@ -3682,7 +3685,7 @@
       "id": "T00b.02",
       "track": "00_dependency_maintenance",
       "title": "Qualify existing Action updates and complete version-hint extraction",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [],
       "allowed_paths": [
         ".github/workflows/planning-checks.yml",
@@ -3731,8 +3734,8 @@
       ],
       "lane": "core",
       "implementation": {
-        "summary": "PR34 received the reviewed hook manager at 51aeae3a6d4dd4aed0c812c25bd99de4f034dc57 after all three native checks passed. The post-receiving dashboard observes both hooks, but four bare-SHA checkout occurrences are still absent. This candidate preserves existing Dependabot PR30 checkout 7.0.1 and PR31 harden-runner 2.24.0 through a normal combined receiving history, with verified same-SHA checkout version hints. No application source, crate, lock, hook, scanner or workflow gate changes.",
-        "remaining": "Run the recorded local planning/configuration checks and all fresh native planning/privacy/core/platform gates on the combined source; verify receiving identity and both original proposals individually. Observe all ten automatic Action occurrences plus the explicit manual privacy exception. Dependabot remains configured; existing quick-xml/security-release and application acceptance remain separate.",
+        "summary": "The combined existing Action proposals were received through PR30 at 44cff271e4c86e5862c16aa62f07148a148f8da0 after all seven exact-head planning/privacy/core/three-platform checks passed on a74f36ba754924542284013e09ce225d12c9e60c. Receiving tree df9e15e21010186a0552a4fb8b536e0e61a17026 is identical to the tested candidate. Normal merge history preserves both original heads; GitHub individually marked PR31 received through f4edc4f4b9e770b57ad13048a0b6eee646b5e4f5 at 2026-12-17T02:42:02Z. Dashboard33 at 02:43:54Z detects all ten ordinary Action occurrences at the received pins. The central privacy action remains under its explicit behavioral/hash/canary consumer-pin policy.",
+        "remaining": "No remaining T00b.02 Action-update, receiving-history or supported Action-extraction acceptance. No open Dependabot proposal remains. T00b.03 separately owns updater retirement. Existing release-security, scientific/runtime acceptance and unsupported matrix/shell-tool maintenance limitations remain unchanged; the seven native successes are dated to the received Action candidate.",
         "files": [
           "conductor/tracks/00_dependency_maintenance/spec.md",
           "conductor/tracks/00_dependency_maintenance/validation.json"
@@ -3750,12 +3753,91 @@
           "conductor/tracks/00_dependency_maintenance/validation.json",
           "https://github.com/edithatogo/mailweft/pull/30",
           "https://github.com/edithatogo/mailweft/pull/31",
-          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/41fb6a80bb47e725f3fd140f6996fdc8ac2e4197"
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/41fb6a80bb47e725f3fd140f6996fdc8ac2e4197",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/10da1c193bb9164f8635fab9a0c42f65befbb7ef",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/7dd9d176f97d298264fd819093e32db426f398a3",
+          "https://github.com/edithatogo/mailweft/issues/33"
+        ]
+      }
+    },
+    {
+      "id": "T00b.03",
+      "track": "00_dependency_maintenance",
+      "title": "Retire the old Actions updater after received coverage and individual dispositions",
+      "status": "in_progress",
+      "depends_on": [
+        "T00b.01",
+        "T00b.02"
+      ],
+      "allowed_paths": [
+        ".github/dependabot.yml",
+        "conductor/task-manifest.json",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/tracks.md",
+        "docs/EXECUTION-ORDER.md",
+        "conductor/tracks/00_dependency_maintenance/spec.md",
+        "conductor/tracks/00_dependency_maintenance/plan.md",
+        "conductor/tracks/00_dependency_maintenance/index.md",
+        "conductor/tracks/00_dependency_maintenance/metadata.json",
+        "conductor/tracks/00_dependency_maintenance/evidence.md",
+        "conductor/tracks/00_dependency_maintenance/validation.json",
+        "conductor/tracks/13_graphrag/metadata.json",
+        "conductor/tracks/12_ecosystem-reuse/metadata.json",
+        "conductor/tracks/11_frontier-validation/metadata.json",
+        "conductor/tracks/10_evidence-incremental/metadata.json",
+        "conductor/tracks/09_patterns/metadata.json",
+        "conductor/tracks/08_release/metadata.json",
+        "conductor/tracks/07_research/metadata.json",
+        "conductor/tracks/06_semantics/metadata.json",
+        "conductor/tracks/05b_email-structure/metadata.json",
+        "conductor/tracks/05_attachments/metadata.json",
+        "conductor/tracks/04_data-validation/metadata.json",
+        "conductor/tracks/03_ocel/metadata.json",
+        "conductor/tracks/02_identity/metadata.json",
+        "conductor/tracks/01_ingestion/metadata.json",
+        "conductor/tracks/00_repository_metadata/metadata.json",
+        "conductor/tracks/00_foundation/metadata.json"
+      ],
+      "action": "Remove only the six-line Actions-only Dependabot configuration after the received prerequisites and actual hosted coverage are evidenced. Reconcile this maintenance track with the native renderer, preserving all 117 original product task objects, source inputs, dependency pins, workflow gates and release boundaries.",
+      "acceptance": "Successful first hosted Renovate processing, appropriate supported manager coverage and individual disposition of PR30/31 are evidenced before removal. The exact retirement candidate passes its local planning/configuration/contract checks and every applicable fresh native planning/privacy gate. Verify the normal receiving tree, retained configuration and absent Dependabot file before claiming retirement; no all-tool, application, scientific or release acceptance is inferred.",
+      "evidence_path": "conductor/tracks/00_dependency_maintenance/evidence.md",
+      "tests": "python3 scripts/conductor_doctor.py --check; python3 scripts/validate_scaffold.py; python3 -m unittest discover -s scripts -p test_*.py; python3 scripts/validate_contract_examples.py; renovate-config-validator --strict renovate.json; git diff --check; exact-head native planning/privacy checks and receiving readback",
+      "commit": "T00b.03: retire the qualified Actions updater",
+      "requirements": [
+        "R10",
+        "R12",
+        "R15",
+        "R47"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "The received configuration and Action prerequisites are complete and the post-receiving dashboard matches 35 supported declarations across 11 files and six managers, with no warning section or open Dependabot PR. This candidate removes only the old Actions updater and records its evidence. All 117 original product task objects and all application, dependency, hook, submodule, workflow and security inputs are preserved.",
+        "remaining": "Qualify this retirement candidate through the recorded local checks and fresh applicable native planning/privacy gates, then verify its normal receiving identity and absent Dependabot file. Keep T00b.03 in progress until those receipts exist. The central privacy-pin exception, matrix/floating-runner and shell-tool limits, and independent blocked release-security boundary remain explicit.",
+        "files": [
+          "conductor/tracks/00_dependency_maintenance/spec.md",
+          "conductor/tracks/00_dependency_maintenance/validation.json"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p test_*.py",
+          "python3 scripts/validate_contract_examples.py",
+          "renovate-config-validator --strict renovate.json",
+          "git diff --check"
+        ],
+        "evidence": [
+          "conductor/tracks/00_dependency_maintenance/validation.json",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/7dd9d176f97d298264fd819093e32db426f398a3",
+          "https://github.com/edithatogo/mailweft/issues/33",
+          "https://github.com/edithatogo/mailweft/pull/30",
+          "https://github.com/edithatogo/mailweft/pull/31"
         ]
       }
     }
   ],
   "product": "mailweft",
   "scope_contract": "conductor/scope-contract.json",
-  "reconciled_at": "2026-12-17T02:18:49Z"
+  "reconciled_at": "2026-12-17T02:56:35Z"
 }

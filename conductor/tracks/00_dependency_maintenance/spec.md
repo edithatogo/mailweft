@@ -109,3 +109,57 @@ verify both PR states and all ten resulting automatic references individually.
 Do not close an unabsorbed proposal. After receipt, observe actual complete
 Actions extraction before a separate retirement candidate. Existing dependency
 security findings and release-security qualification are not converted to passes.
+
+## Assigned ordered retirement T00b.03
+
+This task starts from received main
+`44cff271e4c86e5862c16aa62f07148a148f8da0`. T00b.01 configuration admission
+and appropriate first-run coverage are evidenced by received PRs #1/#34;
+T00b.02 is evidenced by the seven successful native checks on exact candidate
+`a74f36ba754924542284013e09ce225d12c9e60c` and its identical receiving tree.
+PR #30 was normally merged at 02:42:00Z. PR #31's original head is preserved
+in that ancestry and GitHub marked it received at 02:42:02Z. No open Dependabot
+proposal remains. These two maintenance tasks can now be marked completed;
+all 117 original product task objects remain unchanged.
+
+Dashboard #33 at `2026-12-17T02:43:54Z` observes 35 declarations in 11 files
+under six managers: 13 external Cargo occurrences, seven pinned planning
+requirements, ten ordinary Action references and one explicit Ubuntu runner,
+two pre-commit repositories, the pinned Conductor submodule and the Rust
+toolchain. Complete source-to-provider matching and the individual receiving
+receipts are linked from `validation.json`. The root workspace adds no external
+Cargo dependency; the CLI's local core path is not an upstream dependency.
+No warning/error section is present. The old six-line Dependabot configuration
+covers GitHub Actions only, and its maintainable Action references now match
+the actual provider inventory.
+
+The shared privacy action at `985503bc8eae58e7d6ef36a6e5427d0077e0193c`
+remains an explicit centrally qualified exception. The central privacy standard
+requires behavioral tests, checksum/hash-lock review, a canary and explicit
+consumer-pin updates. Do not add a fabricated version comment or infer that
+this pin follows upstream automatically.
+
+Additional existing CI maintenance limitations remain visible. The ordinary
+GitHub Actions manager does not expand `runs-on: ${{ matrix.os }}` into the
+macOS 15/Windows 2025 matrix dependencies. Direct `ubuntu-latest` labels are
+floating values. The separate release-security script installs `cargo-audit`
+0.22.2 and `cargo-deny` 0.20.2 in shell commands; those arguments are outside
+ordinary Cargo manifest/Action-reference extraction. Native Renovate 44.166.0
+extraction and official 45.36.0 source corroborate these limits; no local
+45.36.0 execution or intentional manual owner is invented. This retirement
+qualifies the supported replacement surface, not every version string in CI.
+
+Remove only `.github/dependabot.yml` and reconcile the assigned task/evidence
+records with the native Conductor renderer. Keep all workflow, Cargo/lock,
+requirement, hook, toolchain, fixture, schema and submodule bytes unchanged.
+Run the existing local planning/configuration/contract checks and require fresh
+native planning/privacy checks on the exact retirement head. The unchanged
+Rust workflow filters do not select this configuration/planning delta; prior
+core/platform successes remain dated to the received Action update. Verify
+normal receiving identity and absence of the old updater before claiming
+retirement. T00b.03 remains in progress while those gates are pending.
+
+The existing quick-xml findings, full release-security failure and product,
+consumer, data, model and release acceptance remain separate unresolved
+boundaries. No scanner, threshold, workflow trigger, source requirement or
+original product task is weakened by this change.
