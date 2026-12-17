@@ -1,6 +1,6 @@
 {
   "task": "T00b.01",
-  "state": "source_validated_receiving_pending",
+  "state": "hook_manager_locally_validated_native_and_provider_pending",
   "source_base": "74274a6d037558b4c99fc987686808bcd094ad7c",
   "prior_onboarding": "875b21da66d16566a4cb8a52bdc0f88c676bb127",
   "python": "3.12.16",
@@ -272,5 +272,107 @@
       "validator_version": "44.166.0",
       "optional_RE2_fallback_warning": true
     }
-  ]
+  ],
+  "prior_followup_state": "source_validated_receiving_pending",
+  "precommit_followup": {
+    "receiving_pr": 1,
+    "receiving_head": "cc1ed954ea688a63cb564a37bdba8b12602ff414",
+    "tested_head": "0f30e004bfdde3d583e699d9e07c8b4d24c3d291",
+    "tree": "0d447eecd026dcd26e105b93330fe60299791bda",
+    "native_checks": [
+      153970033261,
+      153970032908,
+      153970012165
+    ],
+    "receiving_receipt": "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/bf8b44c0847fa103010daa72654b691537ebd19f",
+    "hooks": [
+      {
+        "repository": "https://github.com/gitleaks/gitleaks",
+        "rev": "v8.30.1"
+      },
+      {
+        "repository": "https://github.com/pre-commit/pre-commit-hooks",
+        "rev": "v6.0.0"
+      }
+    ],
+    "change": "Enable the opt-in pre-commit manager; both automerge fields false for this manager only. Existing pins and all runtime/workflow bytes unchanged.",
+    "task_status": "in_progress",
+    "first_hosted_run": "Not yet observed after admission; no extraction success inferred.",
+    "dependabot": "Retained; PR30/31 remain open and undisposed.",
+    "local_checks": [
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/conductor_doctor.py",
+          "--sync"
+        ],
+        "exit": 0,
+        "seconds": 0.055
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/conductor_doctor.py",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.059
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_scaffold.py"
+        ],
+        "exit": 0,
+        "seconds": 0.031
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts",
+          "-p",
+          "test_*.py"
+        ],
+        "exit": 0,
+        "seconds": 0.784
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_contract_examples.py"
+        ],
+        "exit": 0,
+        "seconds": 0.125
+      },
+      {
+        "command": [
+          "node",
+          "/workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/renovate/dist/config-validator.js",
+          "--strict",
+          "renovate.json"
+        ],
+        "exit": 0,
+        "seconds": 0.615
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.016
+      }
+    ],
+    "fresh_native_checks": "pending",
+    "validator": {
+      "version": "44.166.0",
+      "strict": true,
+      "optional_RE2_fallback_warning": true
+    }
+  }
 }
