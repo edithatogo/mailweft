@@ -43,7 +43,8 @@ class ConductorProtocolTests(unittest.TestCase):
             # Only project context is copied; no checkout is mutated.
             for name in ('conductor', 'crates', 'docs', 'scripts', 'contracts', '.github'):
                 shutil.copytree(ROOT / name, root / name)
-            for name in ('GEMINI.md', 'rust-toolchain.toml', 'AGENTS.md', '.gitignore', 'Cargo.toml', 'Cargo.lock'):
+            for name in ('GEMINI.md', 'rust-toolchain.toml', 'AGENTS.md', '.gitignore',
+                         'Cargo.toml', 'Cargo.lock', 'renovate.json'):
                 shutil.copy2(ROOT / name, root / name)
             self.assertEqual(doctor.check(root, verify_git=False), [])
             manifest = doctor.load(root)

@@ -71,3 +71,43 @@ fn inspect_returns_source_mapped_zones_without_body_text() {
     assert!(!published.contains("Please review."));
     assert!(!published.contains("Hi Bob,"));
 }
+
+#[test]
+fn reconcile_rejects_unknown_flag_before_reading_selection() {
+    let output = Command::new(env!("CARGO_BIN_EXE_mailweft"))
+        .args(["reconcile", "selection.json", "--unexpected"])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    assert!(output.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&output.stderr).contains("Usage: mailweft reconcile"));
+}
+
+#[test]
+fn positional_mode_rejects_invalid_timestamp_before_reading_source() {
+    let output = Command::new(env!("CARGO_BIN_EXE_mailweft"))
+        .args(["nonexistent.eml", "not-a-timestamp"])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(1));
+    assert!(output.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&output.stderr).contains("RFC3339"));
+}
+
+#[test]
+fn help_and_version_work_offline_without_source_paths() {
+    for option in ["--help", "--version"] {
+        let output = Command::new(env!("CARGO_BIN_EXE_mailweft"))
+            .arg(option)
+            .output()
+            .unwrap();
+        assert_eq!(
+            output.status.code(),
+            Some(0),
+            "{option}: {}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert_eq!(output.stderr, Vec::<u8>::new());
+        assert!(String::from_utf8_lossy(&output.stdout).contains("mailweft"));
+    }
+}

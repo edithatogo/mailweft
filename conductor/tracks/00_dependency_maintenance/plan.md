@@ -1,0 +1,16 @@
+# Dependency maintenance onboarding — executable task plan
+
+Generated from the canonical task manifest; edit that manifest, then run `python3 scripts/conductor_doctor.py --sync`.
+A partial task is not unimplemented and not complete. Evidence and remaining acceptance work are explicit.
+
+- [~] Task: **T00b.01 — Continue canonical Renovate onboarding with bounded maintenance evidence**
+
+  - Lane: `core`; dependencies: none.
+  - Requirements: R10, R12, R15, R47.
+  - Allowed paths: `renovate.json`, `conductor/task-manifest.json`, `conductor/index.md`, `conductor/setup_state.json`, `conductor/tracks.md`, `docs/EXECUTION-ORDER.md`, `conductor/tracks/00_dependency_maintenance/spec.md`, `conductor/tracks/00_dependency_maintenance/plan.md`, `conductor/tracks/00_dependency_maintenance/index.md`, `conductor/tracks/00_dependency_maintenance/metadata.json`, `conductor/tracks/00_dependency_maintenance/evidence.md`, `conductor/tracks/00_dependency_maintenance/validation.json`, `conductor/tracks/13_graphrag/metadata.json`, `conductor/tracks/12_ecosystem-reuse/metadata.json`, `conductor/tracks/11_frontier-validation/metadata.json`, `conductor/tracks/10_evidence-incremental/metadata.json`, `conductor/tracks/09_patterns/metadata.json`, `conductor/tracks/08_release/metadata.json`, `conductor/tracks/07_research/metadata.json`, `conductor/tracks/06_semantics/metadata.json`, `conductor/tracks/05b_email-structure/metadata.json`, `conductor/tracks/05_attachments/metadata.json`, `conductor/tracks/04_data-validation/metadata.json`, `conductor/tracks/03_ocel/metadata.json`, `conductor/tracks/02_identity/metadata.json`, `conductor/tracks/01_ingestion/metadata.json`, `conductor/tracks/00_repository_metadata/metadata.json`, `conductor/tracks/00_foundation/metadata.json`, `scripts/test_conductor_protocol.py`.
+  - Action: Continue existing onboarding PR1, preserve published history and all existing product tasks, qualify the canonical config and native maintenance context, and retain Dependabot until its separate replacement is proved.
+  - Acceptance: Source/configuration and planning checks pass; all applicable repository native gates and unresolved severe security conditions remain receiving holds. No actual dependency update, manager completeness, retirement, release or scientific acceptance is inferred.
+  - Verification: `python3 scripts/conductor_doctor.py --check; python3 scripts/validate_scaffold.py; python3 -m unittest discover -s scripts -p test_*.py; python3 scripts/validate_contract_examples.py; renovate-config-validator --strict renovate.json; git diff --check`.
+  - Evidence: `conductor/tracks/00_dependency_maintenance/evidence.md`.
+  - Implemented: Canonical Renovate configuration and its independent maintenance context are prepared. The existing isolated Conductor regression fixture now copies the new declared configuration file; all existing positive and rejection assertions remain unchanged. Source and planning checks are recorded separately from receiving acceptance.
+  - Remaining: Exact-head hosted gates and required locked Rust/Rust4PM/runtime-output checks are unverified for this continuation. Existing release-security scans and the quick-xml guard fail on main; no dependency, security gate or other task status is changed. Dependabot remains active until separate replacement evidence is qualified.

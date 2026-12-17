@@ -3536,9 +3536,147 @@
           "A simulated unavailable graph/model leaves default converter output byte-identical except declared volatile receipt fields."
         ]
       ]
+    },
+    {
+      "id": "T00a.01",
+      "track": "00_repository_metadata",
+      "title": "Add a scoped pull request template and maintenance evidence",
+      "status": "blocked",
+      "depends_on": [],
+      "allowed_paths": [
+        ".github/pull_request_template.md",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/task-manifest.json",
+        "conductor/tracks.md",
+        "conductor/tracks/00_foundation/metadata.json",
+        "conductor/tracks/00_repository_metadata/evidence.md",
+        "conductor/tracks/00_repository_metadata/index.md",
+        "conductor/tracks/00_repository_metadata/metadata.json",
+        "conductor/tracks/00_repository_metadata/plan.md",
+        "conductor/tracks/00_repository_metadata/spec.md",
+        "conductor/tracks/00_repository_metadata/validation.json",
+        "conductor/tracks/01_ingestion/metadata.json",
+        "conductor/tracks/02_identity/metadata.json",
+        "conductor/tracks/03_ocel/metadata.json",
+        "conductor/tracks/04_data-validation/metadata.json",
+        "conductor/tracks/05_attachments/metadata.json",
+        "conductor/tracks/05b_email-structure/metadata.json",
+        "conductor/tracks/06_semantics/metadata.json",
+        "conductor/tracks/07_research/metadata.json",
+        "conductor/tracks/08_release/metadata.json",
+        "conductor/tracks/09_patterns/metadata.json",
+        "conductor/tracks/10_evidence-incremental/metadata.json",
+        "conductor/tracks/11_frontier-validation/metadata.json",
+        "conductor/tracks/12_ecosystem-reuse/metadata.json",
+        "conductor/tracks/13_graphrag/metadata.json",
+        "docs/EXECUTION-ORDER.md"
+      ],
+      "action": "Prepare the repository-local template and dedicated maintenance records; preserve every existing product task and report unavailable checks explicitly.",
+      "acceptance": "Template and Conductor/document integrity verified; existing README/workflow Rust, actual-output schema and exact-head CI gates remain required before acceptance. Leave this task uncompleted while any required gate is unavailable or unverified.",
+      "evidence_path": "conductor/tracks/00_repository_metadata/evidence.md",
+      "tests": "python3 scripts/validate_scaffold.py; python3 scripts/conductor_doctor.py --check; python3 -m unittest discover -s scripts -p 'test_conductor_*.py'; git diff --cached --check",
+      "commit": "T00a.01: add pull request template and scoped maintenance records",
+      "requirements": [
+        "R10",
+        "R15"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "The scoped template and maintenance records are prepared. Documentation, canonical task context, eight focused Conductor regression tests and all 45 Python planning tests passed locally in the available Python environment.",
+        "remaining": "Task acceptance is blocked: Rust 1.99.1 cargo/rustc/rustup are unavailable locally and the first-party bootstrap download timed out. Locked Rust tests, Rust4PM import, formatting, all-feature Clippy, building the CLI, actual-output runtime/selection schema checks and exact-head hosted CI remain required and unverified. All 45 Python planning tests passed in the available Python 3.12.14 environment; the exact requirements-planning.txt environment was not installed or qualified.",
+        "files": [
+          ".github/pull_request_template.md",
+          "conductor/tracks/00_repository_metadata/spec.md",
+          "conductor/tracks/00_repository_metadata/validation.json"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p 'test_conductor_*.py'",
+          "python3 -m unittest discover -s scripts -p 'test_*.py'"
+        ],
+        "evidence": [
+          "conductor/tracks/00_repository_metadata/validation.json"
+        ]
+      }
+    },
+    {
+      "id": "T00b.01",
+      "track": "00_dependency_maintenance",
+      "title": "Continue canonical Renovate onboarding with bounded maintenance evidence",
+      "status": "blocked",
+      "depends_on": [],
+      "allowed_paths": [
+        "renovate.json",
+        "conductor/task-manifest.json",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/tracks.md",
+        "docs/EXECUTION-ORDER.md",
+        "conductor/tracks/00_dependency_maintenance/spec.md",
+        "conductor/tracks/00_dependency_maintenance/plan.md",
+        "conductor/tracks/00_dependency_maintenance/index.md",
+        "conductor/tracks/00_dependency_maintenance/metadata.json",
+        "conductor/tracks/00_dependency_maintenance/evidence.md",
+        "conductor/tracks/00_dependency_maintenance/validation.json",
+        "conductor/tracks/13_graphrag/metadata.json",
+        "conductor/tracks/12_ecosystem-reuse/metadata.json",
+        "conductor/tracks/11_frontier-validation/metadata.json",
+        "conductor/tracks/10_evidence-incremental/metadata.json",
+        "conductor/tracks/09_patterns/metadata.json",
+        "conductor/tracks/08_release/metadata.json",
+        "conductor/tracks/07_research/metadata.json",
+        "conductor/tracks/06_semantics/metadata.json",
+        "conductor/tracks/05b_email-structure/metadata.json",
+        "conductor/tracks/05_attachments/metadata.json",
+        "conductor/tracks/04_data-validation/metadata.json",
+        "conductor/tracks/03_ocel/metadata.json",
+        "conductor/tracks/02_identity/metadata.json",
+        "conductor/tracks/01_ingestion/metadata.json",
+        "conductor/tracks/00_repository_metadata/metadata.json",
+        "conductor/tracks/00_foundation/metadata.json",
+        "scripts/test_conductor_protocol.py"
+      ],
+      "action": "Continue existing onboarding PR1, preserve published history and all existing product tasks, qualify the canonical config and native maintenance context, and retain Dependabot until its separate replacement is proved.",
+      "acceptance": "Source/configuration and planning checks pass; all applicable repository native gates and unresolved severe security conditions remain receiving holds. No actual dependency update, manager completeness, retirement, release or scientific acceptance is inferred.",
+      "evidence_path": "conductor/tracks/00_dependency_maintenance/evidence.md",
+      "tests": "python3 scripts/conductor_doctor.py --check; python3 scripts/validate_scaffold.py; python3 -m unittest discover -s scripts -p test_*.py; python3 scripts/validate_contract_examples.py; renovate-config-validator --strict renovate.json; git diff --check",
+      "commit": "T00b.01: continue bounded Renovate onboarding",
+      "requirements": [
+        "R10",
+        "R12",
+        "R15",
+        "R47"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "Canonical Renovate configuration and its independent maintenance context are prepared. The existing isolated Conductor regression fixture now copies the new declared configuration file; all existing positive and rejection assertions remain unchanged. Source and planning checks are recorded separately from receiving acceptance.",
+        "remaining": "Exact-head hosted gates and required locked Rust/Rust4PM/runtime-output checks are unverified for this continuation. Existing release-security scans and the quick-xml guard fail on main; no dependency, security gate or other task status is changed. Dependabot remains active until separate replacement evidence is qualified.",
+        "files": [
+          "renovate.json",
+          "conductor/tracks/00_dependency_maintenance/spec.md",
+          "conductor/tracks/00_dependency_maintenance/validation.json",
+          "scripts/test_conductor_protocol.py"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p test_*.py",
+          "python3 scripts/validate_contract_examples.py",
+          "renovate-config-validator --strict renovate.json",
+          "git diff --check"
+        ],
+        "evidence": [
+          "conductor/tracks/00_dependency_maintenance/validation.json",
+          "https://github.com/edithatogo/mailweft/actions/runs/49379608263/job/151974353987"
+        ]
+      }
     }
   ],
   "product": "mailweft",
   "scope_contract": "conductor/scope-contract.json",
-  "reconciled_at": "2026-11-09T09:41:19.579068+00:00"
+  "reconciled_at": "2026-12-17T00:44:52Z"
 }
