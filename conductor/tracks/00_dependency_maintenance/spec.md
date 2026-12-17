@@ -76,3 +76,36 @@ explicit central privacy-pin qualification boundary still need source-to-provide
 matching before retirement. Dependabot PRs #30 and #31 retain their individual
 disposition requirements; neither is closed or silently discarded here. A merged
 replacement dependency update is not an added universal admission condition.
+
+## Assigned workflow follow-up T00b.02
+
+The configuration and hook opt-in are received through PRs #1 and #34. The
+post-receiving dashboard #33 detects both hooks, all 13 external Cargo dependency
+occurrences, all seven planning requirements, the pinned submodule and Rust
+toolchain. Four bare-SHA checkout references remain outside its Actions
+inventory. The old Dependabot configuration covers GitHub Actions.
+
+This separately assigned task permits changes to the five named workflow files
+and its planning/evidence records; T00b.01 and all 117 original product tasks
+are preserved. It has no application/model or whole-track prerequisite. Its
+source base is received `51aeae3a6d4dd4aed0c812c25bd99de4f034dc57`.
+
+Preserve existing PR #30 (`c68742a407da1a3d4f00a4fb3e81a5b0b3cc0284`) and
+PR #31 (`e65d908318e6fd84af0d774323e875b05bf84e5f`) in normal receiving
+history. The first proposes checkout 7.0.1 in four workflows; the second proposes
+harden-runner 2.24.0 in five workflows. Their older successful native checks are
+dated to those original heads and do not qualify this combined source. Add
+`# v7.0.1` to the four checkout references without changing their proposed SHA;
+upstream tag verification binds that version to the exact commit. Existing
+permissions, egress audit policy, credential persistence settings, compiler pins,
+commands, test counts, feature tests and matrix remain unchanged. The central
+privacy action retains its manual behavioral/hash/canary qualification boundary.
+
+Run the existing planning/configuration checks locally and require fresh native
+planning, privacy, locked Rust core and all three platform jobs before receipt.
+Do not assert local Rust execution without the exact compiler and dependencies.
+A normal merge may also mark the preserved second proposal received by ancestry;
+verify both PR states and all ten resulting automatic references individually.
+Do not close an unabsorbed proposal. After receipt, observe actual complete
+Actions extraction before a separate retirement candidate. Existing dependency
+security findings and release-security qualification are not converted to passes.

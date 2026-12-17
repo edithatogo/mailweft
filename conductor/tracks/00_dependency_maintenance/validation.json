@@ -1,6 +1,7 @@
 {
   "task": "T00b.01",
-  "state": "hook_manager_locally_validated_native_and_provider_pending",
+  "evidence_scope": "The root task, source_base, configuration_blob and unchanged_inputs describe the retained T00b.01 snapshot. Current T00b.02 Actions changes and qualification are recorded under actions_followup; the root workflow-unchanged statement does not apply to that follow-up.",
+  "state": "actions_prerequisites_locally_validated_native_and_coverage_pending",
   "source_base": "74274a6d037558b4c99fc987686808bcd094ad7c",
   "prior_onboarding": "875b21da66d16566a4cb8a52bdc0f88c676bb127",
   "python": "3.12.16",
@@ -374,5 +375,127 @@
       "strict": true,
       "optional_RE2_fallback_warning": true
     }
-  }
+  },
+  "actions_followup": {
+    "task": "T00b.02",
+    "source_base": "51aeae3a6d4dd4aed0c812c25bd99de4f034dc57",
+    "proposed_history_parents": [
+      "c68742a407da1a3d4f00a4fb3e81a5b0b3cc0284",
+      "51aeae3a6d4dd4aed0c812c25bd99de4f034dc57",
+      "e65d908318e6fd84af0d774323e875b05bf84e5f"
+    ],
+    "changed_workflows": [
+      ".github/workflows/planning-checks.yml",
+      ".github/workflows/platform-matrix.yml",
+      ".github/workflows/privacy-secrets.yml",
+      ".github/workflows/release-security.yml",
+      ".github/workflows/rust-core.yml"
+    ],
+    "checkout": {
+      "version": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "occurrences_changed": 4,
+      "version_hints_added": 4
+    },
+    "harden_runner": {
+      "version": "v2.24.0",
+      "sha": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+      "occurrences_changed": 5
+    },
+    "prior_proposal_checks": "Seven successes on each original Dependabot head; dated historical evidence only.",
+    "hook_receiving": {
+      "pull_request": 34,
+      "commit": "51aeae3a6d4dd4aed0c812c25bd99de4f034dc57",
+      "tested_head": "732c2bcf2f5cd6e6e6ed383d77897487d4a970f1",
+      "tree": "62f5cb8708fc63aa4a2a5963f06cf4ab17a90532",
+      "checks": [
+        153981371789,
+        153981371274,
+        153981344780
+      ]
+    },
+    "provider": {
+      "dashboard": 33,
+      "updated_at": "2026-12-17T02:17:24Z",
+      "hook_manager_detected": true,
+      "automatic_action_occurrences_detected": 6,
+      "automatic_action_occurrences_expected": 10,
+      "manual_privacy_action": 1
+    },
+    "local_checks": [
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/conductor_doctor.py",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.074
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_scaffold.py"
+        ],
+        "exit": 0,
+        "seconds": 0.047
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts",
+          "-p",
+          "test_*.py"
+        ],
+        "exit": 0,
+        "seconds": 0.854
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_contract_examples.py"
+        ],
+        "exit": 0,
+        "seconds": 0.16
+      },
+      {
+        "command": [
+          "node",
+          "/workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/renovate/dist/config-validator.js",
+          "--strict",
+          "renovate.json"
+        ],
+        "exit": 0,
+        "seconds": 0.822
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.011
+      }
+    ],
+    "native_checks": "pending",
+    "dispositions": "Neither proposal received or closed by this candidate yet.",
+    "limitations": [
+      "No local Rust pass asserted before actual execution",
+      "No source/lock/runtime/hook/scanner/gate changes",
+      "Existing security/release constraints remain distinct",
+      "Dependabot retained until separately qualified retirement"
+    ],
+    "workflow_byte_comparison": "All five files equal received source with only the exact four checkout pins, five harden-runner pins and four verified version-hint comments replaced.",
+    "validator": {
+      "version": "44.166.0",
+      "strict": true,
+      "optional_RE2_fallback_warning": true
+    }
+  },
+  "hook_followup_snapshot_state": "hook_manager_locally_validated_native_and_provider_pending"
 }

@@ -3677,9 +3677,85 @@
           "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/bf8b44c0847fa103010daa72654b691537ebd19f"
         ]
       }
+    },
+    {
+      "id": "T00b.02",
+      "track": "00_dependency_maintenance",
+      "title": "Qualify existing Action updates and complete version-hint extraction",
+      "status": "in_progress",
+      "depends_on": [],
+      "allowed_paths": [
+        ".github/workflows/planning-checks.yml",
+        ".github/workflows/platform-matrix.yml",
+        ".github/workflows/privacy-secrets.yml",
+        ".github/workflows/release-security.yml",
+        ".github/workflows/rust-core.yml",
+        "conductor/task-manifest.json",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/tracks.md",
+        "docs/EXECUTION-ORDER.md",
+        "conductor/tracks/00_dependency_maintenance/spec.md",
+        "conductor/tracks/00_dependency_maintenance/plan.md",
+        "conductor/tracks/00_dependency_maintenance/index.md",
+        "conductor/tracks/00_dependency_maintenance/metadata.json",
+        "conductor/tracks/00_dependency_maintenance/evidence.md",
+        "conductor/tracks/00_dependency_maintenance/validation.json",
+        "conductor/tracks/13_graphrag/metadata.json",
+        "conductor/tracks/12_ecosystem-reuse/metadata.json",
+        "conductor/tracks/11_frontier-validation/metadata.json",
+        "conductor/tracks/10_evidence-incremental/metadata.json",
+        "conductor/tracks/09_patterns/metadata.json",
+        "conductor/tracks/08_release/metadata.json",
+        "conductor/tracks/07_research/metadata.json",
+        "conductor/tracks/06_semantics/metadata.json",
+        "conductor/tracks/05b_email-structure/metadata.json",
+        "conductor/tracks/05_attachments/metadata.json",
+        "conductor/tracks/04_data-validation/metadata.json",
+        "conductor/tracks/03_ocel/metadata.json",
+        "conductor/tracks/02_identity/metadata.json",
+        "conductor/tracks/01_ingestion/metadata.json",
+        "conductor/tracks/00_repository_metadata/metadata.json",
+        "conductor/tracks/00_foundation/metadata.json"
+      ],
+      "action": "Continue existing Dependabot PR30 through a normal receiving package that preserves PR31 and received main; add verified version hints and retain original tasks, scientific/runtime contracts, privacy ownership and all native gates.",
+      "acceptance": "The exact combined candidate passes applicable planning, privacy, locked Rust core and all three platform jobs. Verify receiving action pins and history before disposing either original proposal. Observe complete automatic Action extraction before a separate Dependabot retirement; no runtime release or programme completion is inferred.",
+      "evidence_path": "conductor/tracks/00_dependency_maintenance/evidence.md",
+      "tests": "python3 scripts/conductor_doctor.py --check; python3 scripts/validate_scaffold.py; python3 -m unittest discover -s scripts -p test_*.py; python3 scripts/validate_contract_examples.py; renovate-config-validator --strict renovate.json; git diff --check; exact-head native planning/privacy/core/portability checks",
+      "commit": "T00b.02: qualify existing Action updates and extraction",
+      "requirements": [
+        "R10",
+        "R12",
+        "R15",
+        "R47"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "PR34 received the reviewed hook manager at 51aeae3a6d4dd4aed0c812c25bd99de4f034dc57 after all three native checks passed. The post-receiving dashboard observes both hooks, but four bare-SHA checkout occurrences are still absent. This candidate preserves existing Dependabot PR30 checkout 7.0.1 and PR31 harden-runner 2.24.0 through a normal combined receiving history, with verified same-SHA checkout version hints. No application source, crate, lock, hook, scanner or workflow gate changes.",
+        "remaining": "Run the recorded local planning/configuration checks and all fresh native planning/privacy/core/platform gates on the combined source; verify receiving identity and both original proposals individually. Observe all ten automatic Action occurrences plus the explicit manual privacy exception. Dependabot remains configured; existing quick-xml/security-release and application acceptance remain separate.",
+        "files": [
+          "conductor/tracks/00_dependency_maintenance/spec.md",
+          "conductor/tracks/00_dependency_maintenance/validation.json"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p test_*.py",
+          "python3 scripts/validate_contract_examples.py",
+          "renovate-config-validator --strict renovate.json",
+          "git diff --check"
+        ],
+        "evidence": [
+          "conductor/tracks/00_dependency_maintenance/validation.json",
+          "https://github.com/edithatogo/mailweft/pull/30",
+          "https://github.com/edithatogo/mailweft/pull/31",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/41fb6a80bb47e725f3fd140f6996fdc8ac2e4197"
+        ]
+      }
     }
   ],
   "product": "mailweft",
   "scope_contract": "conductor/scope-contract.json",
-  "reconciled_at": "2026-12-17T01:59:00Z"
+  "reconciled_at": "2026-12-17T02:18:49Z"
 }
