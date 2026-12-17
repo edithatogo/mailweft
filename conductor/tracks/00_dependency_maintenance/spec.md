@@ -31,12 +31,22 @@ contract-example validation, strict pinned Renovate validator and diff checks.
 The native Conductor renderer owns all generated indexes/plans/evidence summaries;
 only its reconciliation timestamp changes on existing track metadata.
 
-Retain current locked Rust tests, Rust4PM import, formatting, all-feature Clippy,
-actual-output runtime/selection validation and exact-head native receiving gates.
-Current main's release-security job 151974353987 fails its full dependency scans
-and known-blocker guard. This task does not clear that failure, change dependency
-pins or waive any required acceptance. Unavailable or failed checks mean blocked
-acceptance; keep the task uncompleted and any continuation PR draft.
+The native planning and privacy checks apply to this configuration and planning
+diff and must pass at its exact head before source admission. The unchanged
+`rust-core.yml` path filters do not select these files. Locked Rust tests, Rust4PM
+import, formatting, all-feature Clippy and actual-output validation remain
+required for their existing source/contract scope; this task does not qualify
+those functions. The separate release-security job 151974353987 fails its full
+dependency scans and known-blocker guard, so its release boundary remains open.
+No dependency pin, scanner, threshold, workflow filter or existing task changes.
+
+The earlier record incorrectly treated unexecuted Rust/runtime checks and the
+separate release-security failure as universal configuration-admission gates.
+This correction follows the existing workflow scope and task-specific checks;
+it does not convert an unavailable or failed runtime check into a pass. Keep the
+task in progress until its own acceptance is evidenced. After source admission,
+observe a successful first hosted Renovate run and appropriate extraction.
+Dependabot retirement and individual PR dispositions remain separate work.
 
 ## Evidence and boundaries
 

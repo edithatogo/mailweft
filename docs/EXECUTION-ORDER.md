@@ -5,6 +5,7 @@ Only tasks whose prerequisites are completed appear below. Optional lanes do not
 Current ready tasks (resume partial work before starting another task):
 
 - **T00.06** (core, in_progress): Add CI synthetic lint/test/contract and dependency security scans — `conductor/tracks/00_foundation/evidence.md`
+- **T00b.01** (core, in_progress): Continue canonical Renovate onboarding with bounded maintenance evidence — `conductor/tracks/00_dependency_maintenance/evidence.md`
 - **T01.04** (core, in_progress): Capture all essential message header and address fields — `conductor/tracks/01_ingestion/evidence.md`
 - **T02.04** (core, in_progress): Implement explicit To/Cc/Bcc role assertions — `conductor/tracks/02_identity/evidence.md`
 - **T01.02** (core, not_started): Implement maildir traversal and ordered EML discovery — `conductor/tracks/01_ingestion/evidence.md`

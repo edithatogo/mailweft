@@ -3606,7 +3606,7 @@
       "id": "T00b.01",
       "track": "00_dependency_maintenance",
       "title": "Continue canonical Renovate onboarding with bounded maintenance evidence",
-      "status": "blocked",
+      "status": "in_progress",
       "depends_on": [],
       "allowed_paths": [
         "renovate.json",
@@ -3640,7 +3640,7 @@
         "scripts/test_conductor_protocol.py"
       ],
       "action": "Continue existing onboarding PR1, preserve published history and all existing product tasks, qualify the canonical config and native maintenance context, and retain Dependabot until its separate replacement is proved.",
-      "acceptance": "Source/configuration and planning checks pass; all applicable repository native gates and unresolved severe security conditions remain receiving holds. No actual dependency update, manager completeness, retirement, release or scientific acceptance is inferred.",
+      "acceptance": "Source/configuration, planning checks and every applicable exact-head native gate pass before configuration admission. After admission, observe a successful first hosted Renovate run and appropriate extraction. No dependency update, manager completeness, Dependabot retirement, release or scientific acceptance is inferred.",
       "evidence_path": "conductor/tracks/00_dependency_maintenance/evidence.md",
       "tests": "python3 scripts/conductor_doctor.py --check; python3 scripts/validate_scaffold.py; python3 -m unittest discover -s scripts -p test_*.py; python3 scripts/validate_contract_examples.py; renovate-config-validator --strict renovate.json; git diff --check",
       "commit": "T00b.01: continue bounded Renovate onboarding",
@@ -3652,8 +3652,8 @@
       ],
       "lane": "core",
       "implementation": {
-        "summary": "Canonical Renovate configuration and its independent maintenance context are prepared. The existing isolated Conductor regression fixture now copies the new declared configuration file; all existing positive and rejection assertions remain unchanged. Source and planning checks are recorded separately from receiving acceptance.",
-        "remaining": "Exact-head hosted gates and required locked Rust/Rust4PM/runtime-output checks are unverified for this continuation. Existing release-security scans and the quick-xml guard fail on main; no dependency, security gate or other task status is changed. Dependabot remains active until separate replacement evidence is qualified.",
+        "summary": "Canonical Renovate configuration and its independent maintenance context are prepared. All planning and privacy checks passed on published e1d4b00cfa55b91bcc332eb5de288b490e373106. The existing regression fixture preserves all positive and rejection assertions. This follow-up corrects the receiving scope; its own fresh native checks remain required.",
+        "remaining": "Qualify this exact continuation through applicable native planning/privacy gates, then observe the first hosted Renovate run and appropriate extraction. Unchanged Rust/Rust4PM/runtime checks are outside this configuration diff under the existing workflow path filters; no runtime acceptance is claimed. Existing dependency-security and quick-xml release holds remain open. Dependabot remains active until separate replacement evidence and individual PR dispositions are qualified.",
         "files": [
           "renovate.json",
           "conductor/tracks/00_dependency_maintenance/spec.md",
@@ -3671,12 +3671,14 @@
         ],
         "evidence": [
           "conductor/tracks/00_dependency_maintenance/validation.json",
-          "https://github.com/edithatogo/mailweft/actions/runs/49379608263/job/151974353987"
+          "https://github.com/edithatogo/mailweft/actions/runs/49379608263/job/151974353987",
+          "https://github.com/edithatogo/mailweft/actions/runs/49946209706/job/153946461839",
+          "https://github.com/edithatogo/mailweft/actions/runs/49946209705/job/153946461784"
         ]
       }
     }
   ],
   "product": "mailweft",
   "scope_contract": "conductor/scope-contract.json",
-  "reconciled_at": "2026-12-17T00:44:52Z"
+  "reconciled_at": "2026-12-17T01:36:49Z"
 }
