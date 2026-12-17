@@ -9,8 +9,8 @@
   "rust_package_version": "0.7.0",
   "task_counts": {
     "blocked": 1,
-    "completed": 14,
-    "in_progress": 14,
+    "completed": 16,
+    "in_progress": 13,
     "not_started": 90
   },
   "next_task": "T00.06",

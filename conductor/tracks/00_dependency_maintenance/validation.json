@@ -1,6 +1,6 @@
 {
   "task": "T00b.01",
-  "evidence_scope": "The root task, source_base, configuration_blob and unchanged_inputs describe the retained T00b.01 snapshot. Current T00b.02 Actions changes and qualification are recorded under actions_followup; the root workflow-unchanged statement does not apply to that follow-up.",
+  "evidence_scope": "The root task, source_base, configuration_blob and unchanged_inputs describe the retained T00b.01 snapshot. Current T00b.02 Actions changes and qualification are recorded under actions_followup; the root workflow-unchanged statement does not apply to that follow-up. The existing actions_followup is the retained T00b.02 candidate-time snapshot; its pending values are historical. Current received prerequisites, hosted coverage and the T00b.03 retirement candidate are recorded under retirement_followup. No prior result qualifies the new head.",
   "state": "actions_prerequisites_locally_validated_native_and_coverage_pending",
   "source_base": "74274a6d037558b4c99fc987686808bcd094ad7c",
   "prior_onboarding": "875b21da66d16566a4cb8a52bdc0f88c676bb127",
@@ -497,5 +497,408 @@
       "optional_RE2_fallback_warning": true
     }
   },
-  "hook_followup_snapshot_state": "hook_manager_locally_validated_native_and_provider_pending"
+  "hook_followup_snapshot_state": "hook_manager_locally_validated_native_and_provider_pending",
+  "retirement_followup": {
+    "task": "T00b.03",
+    "state": "local_qualification_passed_fresh_native_and_receiving_pending",
+    "source_base": "44cff271e4c86e5862c16aa62f07148a148f8da0",
+    "source_tree": "df9e15e21010186a0552a4fb8b536e0e61a17026",
+    "removed_dependabot_blob": "ca79ca5b4d5245d3dbcf49889b73d7fd0f076132",
+    "old_dependabot_scope": [
+      "github-actions"
+    ],
+    "original_product_tasks_preserved": 117,
+    "accepted_maintenance_tasks": [
+      "T00b.01",
+      "T00b.02"
+    ],
+    "prerequisite_receipts": {
+      "configuration": "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/bf8b44c0847fa103010daa72654b691537ebd19f",
+      "hooks": {
+        "pull_request": 34,
+        "tested_head": "732c2bcf2f5cd6e6e6ed383d77897487d4a970f1",
+        "receiving_commit": "51aeae3a6d4dd4aed0c812c25bd99de4f034dc57",
+        "receiving_tree": "62f5cb8708fc63aa4a2a5963f06cf4ab17a90532",
+        "merged_at": "2026-12-17T02:16:26Z",
+        "checks": [
+          {
+            "id": 153981371789,
+            "name": "privacy-and-secrets",
+            "head_sha": "732c2bcf2f5cd6e6e6ed383d77897487d4a970f1",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49956644464/job/153981371789"
+          },
+          {
+            "id": 153981371274,
+            "name": "planning",
+            "head_sha": "732c2bcf2f5cd6e6e6ed383d77897487d4a970f1",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49956644510/job/153981371274"
+          },
+          {
+            "id": 153981344780,
+            "name": "planning",
+            "head_sha": "732c2bcf2f5cd6e6e6ed383d77897487d4a970f1",
+            "conclusion": "success",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49956636326/job/153981344780"
+          }
+        ]
+      },
+      "actions": {
+        "pull_request": 30,
+        "tested_head": "a74f36ba754924542284013e09ce225d12c9e60c",
+        "receiving_commit": "44cff271e4c86e5862c16aa62f07148a148f8da0",
+        "receiving_tree": "df9e15e21010186a0552a4fb8b536e0e61a17026",
+        "merged_at": "2026-12-17T02:42:00Z",
+        "checks": [
+          {
+            "name": "planning",
+            "id": 153995360452,
+            "head": "a74f36ba754924542284013e09ce225d12c9e60c",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T02:37:49Z",
+            "completed_at": "2026-12-17T02:38:05Z",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49960821367/job/153995360452"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "id": 153995359582,
+            "head": "a74f36ba754924542284013e09ce225d12c9e60c",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T02:37:52Z",
+            "completed_at": "2026-12-17T02:38:34Z",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49960820932/job/153995359582"
+          },
+          {
+            "name": "core",
+            "id": 153995359420,
+            "head": "a74f36ba754924542284013e09ce225d12c9e60c",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T02:37:30Z",
+            "completed_at": "2026-12-17T02:38:44Z",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49960820933/job/153995359420"
+          },
+          {
+            "name": "portability (ubuntu-latest)",
+            "id": 153995359393,
+            "head": "a74f36ba754924542284013e09ce225d12c9e60c",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T02:37:38Z",
+            "completed_at": "2026-12-17T02:38:24Z",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49960820926/job/153995359393"
+          },
+          {
+            "name": "portability (windows-2025)",
+            "id": 153995359258,
+            "head": "a74f36ba754924542284013e09ce225d12c9e60c",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T02:37:44Z",
+            "completed_at": "2026-12-17T02:39:32Z",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49960820926/job/153995359258"
+          },
+          {
+            "name": "portability (macos-15)",
+            "id": 153995358706,
+            "head": "a74f36ba754924542284013e09ce225d12c9e60c",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T02:37:53Z",
+            "completed_at": "2026-12-17T02:39:10Z",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49960820926/job/153995358706"
+          },
+          {
+            "name": "planning",
+            "id": 153995334619,
+            "head": "a74f36ba754924542284013e09ce225d12c9e60c",
+            "status": "completed",
+            "conclusion": "success",
+            "started_at": "2026-12-17T02:37:48Z",
+            "completed_at": "2026-12-17T02:38:04Z",
+            "url": "https://github.com/edithatogo/mailweft/actions/runs/49960813280/job/153995334619"
+          }
+        ],
+        "dispositions": [
+          {
+            "pr": 30,
+            "original_head": "c68742a407da1a3d4f00a4fb3e81a5b0b3cc0284",
+            "tested_head": "a74f36ba754924542284013e09ce225d12c9e60c",
+            "merged": true,
+            "merged_at": "2026-12-17T02:42:00Z",
+            "receiving": "44cff271e4c86e5862c16aa62f07148a148f8da0",
+            "actor": "edithatogo"
+          },
+          {
+            "pr": 31,
+            "head": "e65d908318e6fd84af0d774323e875b05bf84e5f",
+            "merged": true,
+            "merged_at": "2026-12-17T02:42:02Z",
+            "merge_commit": "f4edc4f4b9e770b57ad13048a0b6eee646b5e4f5",
+            "receiving_default": "44cff271e4c86e5862c16aa62f07148a148f8da0",
+            "actor": "edithatogo",
+            "method": "GitHub marked original proposal merged after its head became an ancestor of the normal combined reception; no separate close call was made."
+          }
+        ]
+      }
+    },
+    "coverage_receipt": "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/7dd9d176f97d298264fd819093e32db426f398a3",
+    "coverage_receipt_sha256": "5772253893d386bc242378803b5a1cc2fbad5709454a90c6b5728611388542f1",
+    "provider": {
+      "number": 33,
+      "updated_at": "2026-12-17T02:43:54Z",
+      "managers": [
+        {
+          "name": "cargo",
+          "files": 2
+        },
+        {
+          "name": "git-submodules",
+          "files": 1
+        },
+        {
+          "name": "github-actions",
+          "files": 5
+        },
+        {
+          "name": "pip_requirements",
+          "files": 1
+        },
+        {
+          "name": "pre-commit",
+          "files": 1
+        },
+        {
+          "name": "rust-toolchain",
+          "files": 1
+        }
+      ],
+      "files": {
+        "crates/mailweft-cli/Cargo.toml": [
+          "serde 1",
+          "chrono 0.4",
+          "serde_json 1",
+          "clap =4.6.7",
+          "tempfile 3"
+        ],
+        "crates/mailweft-core/Cargo.toml": [
+          "mail-parser =1.0.1",
+          "chrono 0.4",
+          "serde 1",
+          "serde_json 1",
+          "sha2 0.10",
+          "thiserror 2",
+          "process_mining =0.6.2",
+          "tempfile 3"
+        ],
+        ".gitmodules": [
+          ".agents/plugins/conductor 7a5c560a4fdf5297be58594cc37527eb12790272"
+        ],
+        ".github/workflows/planning-checks.yml": [
+          "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        ],
+        ".github/workflows/platform-matrix.yml": [
+          "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        ],
+        ".github/workflows/privacy-secrets.yml": [
+          "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "ubuntu 24.04"
+        ],
+        ".github/workflows/release-security.yml": [
+          "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        ],
+        ".github/workflows/rust-core.yml": [
+          "step-security/harden-runner v2.24.0@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+          "actions/checkout v7.0.1@3d3c42e5aac5ba805825da76410c181273ba90b1"
+        ],
+        "requirements-planning.txt": [
+          "attrs ==26.1.0",
+          "jsonschema ==4.26.0",
+          "jsonschema-specifications ==2025.9.1",
+          "referencing ==0.37.0",
+          "rpds-py ==2026.5.1",
+          "rfc3339-validator ==0.1.4",
+          "six ==1.17.0"
+        ],
+        ".pre-commit-config.yaml": [
+          "gitleaks/gitleaks v8.30.1",
+          "pre-commit/pre-commit-hooks v6.0.0"
+        ],
+        "rust-toolchain.toml": [
+          "rust 1.99.1"
+        ]
+      },
+      "total_declarations": 35,
+      "warning_error_headers": []
+    },
+    "coverage": {
+      "automatic_actions": 10,
+      "cargo_external_occurrences": 13,
+      "pip_requirements": 7,
+      "external_hooks": 2,
+      "submodules": 1,
+      "rust_toolchains": 1,
+      "explicit_detected_runners": 1,
+      "missing_automatic_actions": [],
+      "missing_cargo": [],
+      "missing_requirements": []
+    },
+    "manual_exception": {
+      "reference": "edithatogo/repository-standards/.github/actions/privacy-secrets@985503bc8eae58e7d6ef36a6e5427d0077e0193c",
+      "policy": "https://github.com/edithatogo/repository-standards/blob/f5ddb9438ee5fcd2583fb256549cc3a477a1d3af/docs/privacy-secrets-standard.md"
+    },
+    "additional_limits": [
+      {
+        "scope": "platform matrix",
+        "values": [
+          "macos-15",
+          "windows-2025"
+        ],
+        "reason": "The workflow's runs-on expression is matrix.os; ordinary GitHub Actions extraction does not expand that matrix into runner dependencies."
+      },
+      {
+        "scope": "floating Ubuntu labels",
+        "value": "ubuntu-latest",
+        "reason": "Native extraction records invalid-version for direct latest runner labels; no automatic version-addressed maintenance claim."
+      },
+      {
+        "scope": "release-security shell tools",
+        "values": [
+          "cargo-audit 0.22.2",
+          "cargo-deny 0.20.2"
+        ],
+        "reason": "Pinned shell install arguments are not declared Cargo.toml dependencies or action references; ordinary native managers do not extract them. The independent blocked release-security lane remains unchanged."
+      }
+    ],
+    "individual_dispositions": [
+      {
+        "pr": 30,
+        "original_head": "c68742a407da1a3d4f00a4fb3e81a5b0b3cc0284",
+        "tested_head": "a74f36ba754924542284013e09ce225d12c9e60c",
+        "merged": true,
+        "merged_at": "2026-12-17T02:42:00Z",
+        "receiving": "44cff271e4c86e5862c16aa62f07148a148f8da0",
+        "actor": "edithatogo"
+      },
+      {
+        "pr": 31,
+        "head": "e65d908318e6fd84af0d774323e875b05bf84e5f",
+        "merged": true,
+        "merged_at": "2026-12-17T02:42:02Z",
+        "merge_commit": "f4edc4f4b9e770b57ad13048a0b6eee646b5e4f5",
+        "receiving_default": "44cff271e4c86e5862c16aa62f07148a148f8da0",
+        "actor": "edithatogo",
+        "method": "GitHub marked original proposal merged after its head became an ancestor of the normal combined reception; no separate close call was made."
+      }
+    ],
+    "open_dependabot_prs": 0,
+    "unchanged_inputs": [
+      ".github/workflows/",
+      "Cargo.toml",
+      "Cargo.lock",
+      "crates/",
+      "requirements-planning.txt",
+      ".pre-commit-config.yaml",
+      ".gitmodules",
+      ".agents/plugins/conductor",
+      "rust-toolchain.toml",
+      "contracts/",
+      "fixtures/",
+      "conductor/scope-contract.json"
+    ],
+    "local_checks": [
+      {
+        "name": "doctor",
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/conductor_doctor.py",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.068,
+        "log": "/workspace/scratch/f942a31b36ca/onboarding-receipts/mailweft/retirement-doctor.log"
+      },
+      {
+        "name": "scaffold",
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_scaffold.py"
+        ],
+        "exit": 0,
+        "seconds": 0.033,
+        "log": "/workspace/scratch/f942a31b36ca/onboarding-receipts/mailweft/retirement-scaffold.log"
+      },
+      {
+        "name": "planning-tests",
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts",
+          "-p",
+          "test_*.py"
+        ],
+        "exit": 0,
+        "seconds": 0.731,
+        "log": "/workspace/scratch/f942a31b36ca/onboarding-receipts/mailweft/retirement-planning-tests.log"
+      },
+      {
+        "name": "contracts",
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_contract_examples.py"
+        ],
+        "exit": 0,
+        "seconds": 0.154,
+        "log": "/workspace/scratch/f942a31b36ca/onboarding-receipts/mailweft/retirement-contracts.log"
+      },
+      {
+        "name": "renovate",
+        "command": [
+          "node",
+          "/workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/renovate/dist/config-validator.js",
+          "--strict",
+          "renovate.json"
+        ],
+        "exit": 0,
+        "seconds": 0.644,
+        "log": "/workspace/scratch/f942a31b36ca/onboarding-receipts/mailweft/retirement-renovate.log"
+      },
+      {
+        "name": "diff",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.009,
+        "log": "/workspace/scratch/f942a31b36ca/onboarding-receipts/mailweft/retirement-diff.log"
+      }
+    ],
+    "native_checks": "pending on the new retirement head",
+    "receiving": "pending; no retirement acceptance claimed",
+    "release_scope": "Unchanged quick-xml and independent release/security task boundaries remain open. No all-tool, release or product acceptance is inferred.",
+    "local_results": {
+      "planning_tests": 45,
+      "contract_metaschemas": 17,
+      "contract_positive_cases": 5,
+      "contract_negative_cases": 18,
+      "original_product_tasks_unchanged": 117,
+      "prior_maintenance_contracts_unchanged": 2,
+      "existing_product_metadata_timestamp_only": 16,
+      "validator_version": "44.166.0",
+      "optional_RE2_fallback_warning": true,
+      "no_new_local_Rust_claim": true
+    }
+  }
 }
