@@ -5,6 +5,11 @@ Task prerequisites, not whole-track links, determine eligibility. Optional resea
 
 ---
 
+## [~] Track: Dependency maintenance onboarding
+*Link: [./tracks/00_dependency_maintenance/](./tracks/00_dependency_maintenance/)*
+
+---
+
 ## [~] Track: Foundation, legal/source gates and Rust workspace
 *Link: [./tracks/00_foundation/](./tracks/00_foundation/)*
 

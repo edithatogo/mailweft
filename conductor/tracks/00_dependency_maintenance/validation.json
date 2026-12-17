@@ -1,0 +1,500 @@
+{
+  "task": "T00b.01",
+  "state": "actions_prerequisites_locally_validated_native_and_coverage_pending",
+  "source_base": "74274a6d037558b4c99fc987686808bcd094ad7c",
+  "prior_onboarding": "875b21da66d16566a4cb8a52bdc0f88c676bb127",
+  "python": "3.12.16",
+  "planning_environment": "Seven exact requirements-planning.txt pins plus required typing-extensions 4.16.0 transitive dependency; installed using uv pip install -r.",
+  "initial_environment_attempt": "uv pip sync of the uncompiled requirements omitted the required transitive dependency and caused a TypeVar import error. Correct install -r restored all 45 baseline tests and contract examples; no project dependency files changed.",
+  "config_validation": "Pinned Renovate44.166.0 strict validation; optional RE2 fallback warning. Not current-hosted-version execution.",
+  "baseline_security_hold": {
+    "job": 151974353987,
+    "url": "https://github.com/edithatogo/mailweft/actions/runs/49379608263/job/151974353987",
+    "result": "failure",
+    "scope": "Independent full Cargo audit/deny and quick-xml release guard fail. No scan suppression or security acceptance."
+  },
+  "unchanged_inputs": [
+    "Cargo.toml",
+    "Cargo.lock",
+    "rust-toolchain.toml",
+    "crates/",
+    "contracts/",
+    "fixtures/",
+    ".github/workflows/",
+    ".github/dependabot.yml"
+  ],
+  "limits": [
+    "This configuration/planning diff does not trigger the unchanged rust-core.yml path filters. No Rust, Rust4PM or actual-output validation pass is asserted.",
+    "Fresh exact-head applicable native gates remain required for this follow-up; e1d4b00c receipts are dated to that parent.",
+    "A successful first hosted Renovate run and appropriate extraction remain pending after configuration admission; no dependency update, PR disposition or retirement is accepted.",
+    "Existing release-security qualification remains failed; no real mail, cloud application, data acquisition, release or research work is authorized by this task."
+  ],
+  "initial_candidate_attempt": [
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/conductor_doctor.py",
+        "--sync"
+      ],
+      "exit": 0,
+      "tail": "CONDUCTOR OK: pinned source, command TOMLs, project/track artifacts and canonical task state agree.\nTask status: {'completed': 14, 'not_started': 90, 'in_progress': 12, 'blocked': 2}\nNext eligible: T00.06, T01.04, T02.04, T01.02, T04.01, T00.02, T05.01\nUser-host extension registration is not verified by this repository check.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/conductor_doctor.py",
+        "--check"
+      ],
+      "exit": 0,
+      "tail": "CONDUCTOR OK: pinned source, command TOMLs, project/track artifacts and canonical task state agree.\nTask status: {'completed': 14, 'not_started': 90, 'in_progress': 12, 'blocked': 2}\nNext eligible: T00.06, T01.04, T02.04, T01.02, T04.01, T00.02, T05.01\nUser-host extension registration is not verified by this repository check.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/validate_scaffold.py"
+      ],
+      "exit": 0,
+      "tail": "SCAFFOLD OK: 53 requirements, 17 tracks, 118 tasks, 17 schemas, 38 task_cards\nValidated exact task DAG, references, requirement coverage and independent core closure.\nPlanning checks only; no Rust compilation, model accuracy or deployment is certified.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "exit": 1,
+      "tail": ".F...........................................\n======================================================================\nFAIL: test_doctor_rejects_completed_task_with_unaccepted_dependency (test_conductor_protocol.ConductorProtocolTests.test_doctor_rejects_completed_task_with_unaccepted_dependency)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/f942a31b36ca-onboarding-mailweft/scripts/test_conductor_protocol.py\", line 48, in test_doctor_rejects_completed_task_with_unaccepted_dependency\n    self.assertEqual(doctor.check(root, verify_git=False), [])\nAssertionError: Lists differ: ['Missing/unsafe evidence artifact: T00b.01/renovate.json'] != []\n\nFirst list contains 1 additional elements.\nFirst extra element 0:\n'Missing/unsafe evidence artifact: T00b.01/renovate.json'\n\n- ['Missing/unsafe evidence artifact: T00b.01/renovate.json']\n+ []\n\n----------------------------------------------------------------------\nRan 45 tests in 0.779s\n\nFAILED (failures=1)\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/validate_contract_examples.py"
+      ],
+      "exit": 0,
+      "tail": "CONTRACT EXAMPLES OK: 17 metaschemas, 5 positive and 18 negative cases\nExamples are independent fictional records, not a cross-record corpus. Referential integrity, policy checks and Rust round trips remain future tasks.\n"
+    },
+    {
+      "command": [
+        "node",
+        "/workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/renovate/dist/config-validator.js",
+        "--strict",
+        "renovate.json"
+      ],
+      "exit": 0,
+      "tail": "vate/dist/expose.js\"\n       }\n       Error: Cannot find module './build/Release/re2.node'\n       Require stack:\n       - /workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/re2/re2.js\n       - /workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/renovate/dist/expose.js\n           at Module._resolveFilename (node:internal/modules/cjs/loader:1576:15)\n           at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)\n           at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)\n           at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)\n           at Module._load (node:internal/modules/cjs/loader:1343:5)\n           at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n           at Module.require (node:internal/modules/cjs/loader:1686:12)\n           at require (node:internal/modules/helpers:157:16)\n           at Object.<anonymous> (/workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/re2/re2.js:4:13)\n           at Module._compile (node:internal/modules/cjs/loader:1941:14)\n INFO: Validating renovate.json as global config\n INFO: Config validated successfully against 1 file(s)\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "tail": ""
+    }
+  ],
+  "initial_candidate_failure": "One existing Conductor test used an explicit fixture file list that omitted the newly declared renovate.json evidence artifact. Add that file to the copied context; preserve the doctor checks and all assertions.",
+  "commands": [
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/conductor_doctor.py",
+        "--sync"
+      ],
+      "exit": 0,
+      "tail": "CONDUCTOR OK: pinned source, command TOMLs, project/track artifacts and canonical task state agree.\nTask status: {'completed': 14, 'not_started': 90, 'in_progress': 12, 'blocked': 2}\nNext eligible: T00.06, T01.04, T02.04, T01.02, T04.01, T00.02, T05.01\nUser-host extension registration is not verified by this repository check.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/conductor_doctor.py",
+        "--check"
+      ],
+      "exit": 0,
+      "tail": "CONDUCTOR OK: pinned source, command TOMLs, project/track artifacts and canonical task state agree.\nTask status: {'completed': 14, 'not_started': 90, 'in_progress': 12, 'blocked': 2}\nNext eligible: T00.06, T01.04, T02.04, T01.02, T04.01, T00.02, T05.01\nUser-host extension registration is not verified by this repository check.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/validate_scaffold.py"
+      ],
+      "exit": 0,
+      "tail": "SCAFFOLD OK: 53 requirements, 17 tracks, 118 tasks, 17 schemas, 38 task_cards\nValidated exact task DAG, references, requirement coverage and independent core closure.\nPlanning checks only; no Rust compilation, model accuracy or deployment is certified.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "exit": 0,
+      "tail": ".............................................\n----------------------------------------------------------------------\nRan 45 tests in 0.666s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/validate_contract_examples.py"
+      ],
+      "exit": 0,
+      "tail": "CONTRACT EXAMPLES OK: 17 metaschemas, 5 positive and 18 negative cases\nExamples are independent fictional records, not a cross-record corpus. Referential integrity, policy checks and Rust round trips remain future tasks.\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "tail": ""
+    }
+  ],
+  "configuration_blob": "7cebb71a03d415479030eca081dcb81d2a9174d3",
+  "existing_tasks_preserved": 117,
+  "new_task_status": "in_progress",
+  "fixture_change": "Explicitly copy renovate.json into the existing isolated test context; no assertion or production code change.",
+  "prior_receiving_state": {
+    "state": "blocked_not_accepted",
+    "new_task_status": "blocked",
+    "limits": [
+      "Local Rust toolchain/runtime-output checks not executed for this configuration continuation.",
+      "Exact-head native receiving gates remain required; previous source results are not promoted.",
+      "No actual provider extraction, dependency update, Dependabot PR disposition or retirement is accepted.",
+      "No real mail, cloud application, data acquisition, release or research work executed."
+    ],
+    "correction": "The newly added universal Rust/runtime receiving hold exceeded the existing workflow path filters and task verification list. Historical failures and all runtime/release gates remain recorded."
+  },
+  "receiving_scope_review": {
+    "source_head": "e1d4b00cfa55b91bcc332eb5de288b490e373106",
+    "checked_at": "2026-12-17T01:29:26Z",
+    "applicable_checks": [
+      {
+        "id": 153946461839,
+        "name": "planning (PR)",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/mailweft/actions/runs/49946209706/job/153946461839"
+      },
+      {
+        "id": 153946461784,
+        "name": "privacy-and-secrets",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/mailweft/actions/runs/49946209705/job/153946461784"
+      },
+      {
+        "id": 153946430337,
+        "name": "planning (push)",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/mailweft/actions/runs/49946199644/job/153946430337"
+      },
+      {
+        "id": 153946434793,
+        "name": ".github/dependabot.yml",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/mailweft/runs/153946434793"
+      }
+    ],
+    "policy": [
+      "AGENTS.md requires the assigned task commands and preserves exact task dependencies.",
+      "CONTRIBUTING.md specifies the task checks and existing applicable gates.",
+      "rust-core.yml selects Cargo, crates, contracts, synthetic fixtures and named runtime scripts; this maintenance diff selects none.",
+      "release-security.yml is dispatched, scheduled or tag-triggered and remains a distinct release qualification boundary."
+    ],
+    "existing_tasks_unchanged": 117,
+    "workflow_filters_and_tests_unchanged": true,
+    "runtime_or_release_promotion": false
+  },
+  "scope_correction_commands": [
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/conductor_doctor.py",
+        "--sync"
+      ],
+      "exit": 0,
+      "tail": "CONDUCTOR OK: pinned source, command TOMLs, project/track artifacts and canonical task state agree.\nTask status: {'completed': 14, 'not_started': 90, 'in_progress': 13, 'blocked': 1}\nNext eligible: T00.06, T00b.01, T01.04, T02.04, T01.02, T04.01, T00.02, T05.01\nUser-host extension registration is not verified by this repository check.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/conductor_doctor.py",
+        "--check"
+      ],
+      "exit": 0,
+      "tail": "CONDUCTOR OK: pinned source, command TOMLs, project/track artifacts and canonical task state agree.\nTask status: {'completed': 14, 'not_started': 90, 'in_progress': 13, 'blocked': 1}\nNext eligible: T00.06, T00b.01, T01.04, T02.04, T01.02, T04.01, T00.02, T05.01\nUser-host extension registration is not verified by this repository check.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/validate_scaffold.py"
+      ],
+      "exit": 0,
+      "tail": "SCAFFOLD OK: 53 requirements, 17 tracks, 118 tasks, 17 schemas, 38 task_cards\nValidated exact task DAG, references, requirement coverage and independent core closure.\nPlanning checks only; no Rust compilation, model accuracy or deployment is certified.\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "exit": 0,
+      "tail": ".............................................\n----------------------------------------------------------------------\nRan 45 tests in 0.687s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+        "scripts/validate_contract_examples.py"
+      ],
+      "exit": 0,
+      "tail": "CONTRACT EXAMPLES OK: 17 metaschemas, 5 positive and 18 negative cases\nExamples are independent fictional records, not a cross-record corpus. Referential integrity, policy checks and Rust round trips remain future tasks.\n"
+    },
+    {
+      "command": [
+        "node",
+        "/workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/renovate/dist/config-validator.js",
+        "--strict",
+        "renovate.json"
+      ],
+      "exit": 0,
+      "validator_version": "44.166.0",
+      "optional_RE2_fallback_warning": true
+    }
+  ],
+  "prior_followup_state": "source_validated_receiving_pending",
+  "precommit_followup": {
+    "receiving_pr": 1,
+    "receiving_head": "cc1ed954ea688a63cb564a37bdba8b12602ff414",
+    "tested_head": "0f30e004bfdde3d583e699d9e07c8b4d24c3d291",
+    "tree": "0d447eecd026dcd26e105b93330fe60299791bda",
+    "native_checks": [
+      153970033261,
+      153970032908,
+      153970012165
+    ],
+    "receiving_receipt": "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/bf8b44c0847fa103010daa72654b691537ebd19f",
+    "hooks": [
+      {
+        "repository": "https://github.com/gitleaks/gitleaks",
+        "rev": "v8.30.1"
+      },
+      {
+        "repository": "https://github.com/pre-commit/pre-commit-hooks",
+        "rev": "v6.0.0"
+      }
+    ],
+    "change": "Enable the opt-in pre-commit manager; both automerge fields false for this manager only. Existing pins and all runtime/workflow bytes unchanged.",
+    "task_status": "in_progress",
+    "first_hosted_run": "Not yet observed after admission; no extraction success inferred.",
+    "dependabot": "Retained; PR30/31 remain open and undisposed.",
+    "local_checks": [
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/conductor_doctor.py",
+          "--sync"
+        ],
+        "exit": 0,
+        "seconds": 0.055
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/conductor_doctor.py",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.059
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_scaffold.py"
+        ],
+        "exit": 0,
+        "seconds": 0.031
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts",
+          "-p",
+          "test_*.py"
+        ],
+        "exit": 0,
+        "seconds": 0.784
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_contract_examples.py"
+        ],
+        "exit": 0,
+        "seconds": 0.125
+      },
+      {
+        "command": [
+          "node",
+          "/workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/renovate/dist/config-validator.js",
+          "--strict",
+          "renovate.json"
+        ],
+        "exit": 0,
+        "seconds": 0.615
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.016
+      }
+    ],
+    "fresh_native_checks": "pending",
+    "validator": {
+      "version": "44.166.0",
+      "strict": true,
+      "optional_RE2_fallback_warning": true
+    }
+  },
+  "actions_followup": {
+    "task": "T00b.02",
+    "source_base": "51aeae3a6d4dd4aed0c812c25bd99de4f034dc57",
+    "proposed_history_parents": [
+      "c68742a407da1a3d4f00a4fb3e81a5b0b3cc0284",
+      "51aeae3a6d4dd4aed0c812c25bd99de4f034dc57",
+      "e65d908318e6fd84af0d774323e875b05bf84e5f"
+    ],
+    "changed_workflows": [
+      ".github/workflows/planning-checks.yml",
+      ".github/workflows/platform-matrix.yml",
+      ".github/workflows/privacy-secrets.yml",
+      ".github/workflows/release-security.yml",
+      ".github/workflows/rust-core.yml"
+    ],
+    "checkout": {
+      "version": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "occurrences_changed": 4,
+      "version_hints_added": 4
+    },
+    "harden_runner": {
+      "version": "v2.24.0",
+      "sha": "a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+      "occurrences_changed": 5
+    },
+    "prior_proposal_checks": "Seven successes on each original Dependabot head; dated historical evidence only.",
+    "hook_receiving": {
+      "pull_request": 34,
+      "commit": "51aeae3a6d4dd4aed0c812c25bd99de4f034dc57",
+      "tested_head": "732c2bcf2f5cd6e6e6ed383d77897487d4a970f1",
+      "tree": "62f5cb8708fc63aa4a2a5963f06cf4ab17a90532",
+      "checks": [
+        153981371789,
+        153981371274,
+        153981344780
+      ]
+    },
+    "provider": {
+      "dashboard": 33,
+      "updated_at": "2026-12-17T02:17:24Z",
+      "hook_manager_detected": true,
+      "automatic_action_occurrences_detected": 6,
+      "automatic_action_occurrences_expected": 10,
+      "manual_privacy_action": 1
+    },
+    "local_checks": [
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/conductor_doctor.py",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.074
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_scaffold.py"
+        ],
+        "exit": 0,
+        "seconds": 0.047
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "scripts",
+          "-p",
+          "test_*.py"
+        ],
+        "exit": 0,
+        "seconds": 0.854
+      },
+      {
+        "command": [
+          "/tmp/f942a31b36ca-mailweft-planning/bin/python",
+          "scripts/validate_contract_examples.py"
+        ],
+        "exit": 0,
+        "seconds": 0.16
+      },
+      {
+        "command": [
+          "node",
+          "/workspace/scratch/f942a31b36ca/citeweft-tools/renovate/node_modules/renovate/dist/config-validator.js",
+          "--strict",
+          "renovate.json"
+        ],
+        "exit": 0,
+        "seconds": 0.822
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "seconds": 0.011
+      }
+    ],
+    "native_checks": "pending",
+    "dispositions": "Neither proposal received or closed by this candidate yet.",
+    "limitations": [
+      "No local Rust pass asserted before actual execution",
+      "No source/lock/runtime/hook/scanner/gate changes",
+      "Existing security/release constraints remain distinct",
+      "Dependabot retained until separately qualified retirement"
+    ],
+    "workflow_byte_comparison": "All five files equal received source with only the exact four checkout pins, five harden-runner pins and four verified version-hint comments replaced.",
+    "validator": {
+      "version": "44.166.0",
+      "strict": true,
+      "optional_RE2_fallback_warning": true
+    }
+  },
+  "hook_followup_snapshot_state": "hook_manager_locally_validated_native_and_provider_pending"
+}
