@@ -41,7 +41,7 @@ class ConductorProtocolTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             # Only project context is copied; no checkout is mutated.
-            for name in ('conductor', 'crates', 'docs', 'scripts', 'contracts', 'fuzz', '.github'):
+            for name in ('conductor', 'crates', 'docs', 'scripts', 'contracts', '.github', 'fuzz'):
                 shutil.copytree(ROOT / name, root / name)
             for name in ('GEMINI.md', 'rust-toolchain.toml', 'AGENTS.md', '.gitignore',
                          'Cargo.toml', 'Cargo.lock', 'renovate.json'):

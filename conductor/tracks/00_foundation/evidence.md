@@ -56,3 +56,12 @@ Artifacts: `scripts/conductor_doctor.py`, `docs/CONDUCTOR-SETUP.md`, `GEMINI.md`
 Verification: `cargo test --locked --workspace --all-targets --no-fail-fast`; `cargo fmt --all -- --check`; `python3 scripts/conductor_doctor.py --check`
 Evidence: https://github.com/edithatogo/mailweft/actions/runs/42590576579; docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)
 Remaining: Host extension registration on the user computer is explicitly unverified, not a repository prerequisite.
+
+## T00.08 — blocked
+
+Prepared the additive immutable observer and exact T00.08 registration in a separate proposal worktree. This is a shared change for the existing canonical-manifest integration owners; no existing task was reclassified.
+
+Artifacts: `.github/workflows/merge-conflict-reconcile.yml`, `conductor/tracks/00_foundation/merge-conflict-detector-adoption-20261202.md`
+Verification: `python3 scripts/conductor_doctor.py --sync`; `python3 scripts/conductor_doctor.py --check`; `python3 scripts/validate_scaffold.py`; `python3 -m unittest discover -s scripts -p "test_conductor_*.py"`; `actionlint .github/workflows/merge-conflict-reconcile.yml`; `zizmor --offline --persona pedantic --format plain .github/workflows/merge-conflict-reconcile.yml`
+Evidence: conductor/tracks/00_foundation/merge-conflict-detector-adoption-20261202.md
+Remaining: Not accepted: reconcile this shared registration with PR26/draft PR3; Rust 1.99.1 and Cargo are unavailable locally, so the unchanged locked Rust/import/actual-output/format/Clippy gates and final exact-head hosted checks remain unverified. Observe receiving-branch execution before claiming deployment. No source rights, mailbox, model or FOI integration authority is added.

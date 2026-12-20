@@ -84,3 +84,15 @@ A partial task is not unimplemented and not complete. Evidence and remaining acc
   - Evidence: `conductor/tracks/00_foundation/evidence.md`.
   - Implemented: Pinned gitlink, actual checkout, upstream command manifests and generated project/track context are checked.
   - Remaining: Host extension registration on the user computer is explicitly unverified, not a repository prerequisite.
+
+- [~] Task: **T00.08 — Adopt the immutable read-only merge-conflict observer**
+
+  - Lane: `core`; dependencies: T00.07.
+  - Requirements: R10, R12, R15, R47.
+  - Allowed paths: `.github/workflows/merge-conflict-reconcile.yml`, `conductor/tracks/00_foundation/merge-conflict-detector-adoption-20261202.md`, `conductor/task-manifest.json`, `conductor/index.md`, `conductor/setup_state.json`, `conductor/tracks/00_foundation/metadata.json`, `conductor/tracks/00_foundation/plan.md`, `conductor/tracks/00_foundation/evidence.md`, `docs/EXECUTION-ORDER.md`.
+  - Action: Integrate the scoped observer and this task registration through the existing shared-manifest owners. Preserve all other task rows and statuses; do not close T00.06 or broaden its workflow scope. Run the exact immutable-source and native gates, then record current evidence before acceptance.
+  - Acceptance: Only the P8 reviewed source-only caller is added; explicit read-only permissions, no caller-code checkout or inherited secrets, bounded shared timeout and self-event guard are verified. Generated Conductor context agrees with the manifest. Existing locked Rust, independent import, actual-output schema, formatting, Clippy and exact-head hosted gates must pass before acceptance; absence is BLOCKED, never passed.
+  - Verification: `python3 scripts/validate_scaffold.py; python3 scripts/conductor_doctor.py --check; python3 -m unittest discover -s scripts -p "test_conductor_*.py"; actionlint .github/workflows/merge-conflict-reconcile.yml; zizmor --offline --persona pedantic --format plain .github/workflows/merge-conflict-reconcile.yml; cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; cargo clippy --locked --workspace --all-targets --all-features -- -D warnings`.
+  - Evidence: `conductor/tracks/00_foundation/evidence.md`.
+  - Implemented: Prepared the additive immutable observer and exact T00.08 registration in a separate proposal worktree. This is a shared change for the existing canonical-manifest integration owners; no existing task was reclassified.
+  - Remaining: Not accepted: reconcile this shared registration with PR26/draft PR3; Rust 1.99.1 and Cargo are unavailable locally, so the unchanged locked Rust/import/actual-output/format/Clippy gates and final exact-head hosted checks remain unverified. Observe receiving-branch execution before claiming deployment. No source rights, mailbox, model or FOI integration authority is added.
