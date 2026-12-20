@@ -6,9 +6,10 @@
   "description": "Foundation, legal/source gates and Rust workspace",
   "status": "in_progress",
   "created_at": "2026-11-09T09:41:19.579068+00:00",
-  "updated_at": "2026-11-14T16:57:40Z",
+  "updated_at": "2026-12-17T02:56:35Z",
   "requirements": [
     "R10",
+    "R11",
     "R12",
     "R13",
     "R15",

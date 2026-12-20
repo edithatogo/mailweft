@@ -1,0 +1,22 @@
+{
+  "track_id": "00_dependency_maintenance",
+  "id": "00_dependency_maintenance",
+  "type": "chore",
+  "title": "Dependency maintenance onboarding",
+  "description": "Dependency maintenance onboarding",
+  "status": "in_progress",
+  "created_at": "2026-12-17T00:44:52Z",
+  "updated_at": "2026-12-17T02:56:35Z",
+  "requirements": [
+    "R10",
+    "R12",
+    "R15",
+    "R47"
+  ],
+  "tasks": [
+    "T00b.01",
+    "T00b.02",
+    "T00b.03"
+  ],
+  "dependency_policy": "Only exact task dependencies in task-manifest.json are executable prerequisites."
+}
