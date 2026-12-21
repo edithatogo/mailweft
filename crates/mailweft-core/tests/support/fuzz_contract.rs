@@ -19,10 +19,12 @@ pub fn check(data: &[u8]) {
         repeated.as_ref().map_err(|e| e.to_string())
     );
     if let Ok(conversion) = first {
-        assert_eq!(
-            conversion.source_sha256,
-            format!("{:x}", Sha256::digest(data))
-        );
+        use std::fmt::Write as _;
+        let mut expected_sha256 = String::with_capacity(64);
+        for byte in Sha256::digest(data) {
+            let _ = write!(expected_sha256, "{byte:02x}");
+        }
+        assert_eq!(conversion.source_sha256, expected_sha256);
         assert!(
             validate_ocel(&conversion.log).is_ok(),
             "successful conversion must be structurally valid OCEL"
