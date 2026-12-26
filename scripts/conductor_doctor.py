@@ -93,7 +93,7 @@ def rendered(root):
     outputs['conductor/tracks.md'] = '\n'.join(registry)
     outputs['conductor/setup_state.json'] = encode({
         'product': 'mailweft', 'context_prepared': True, 'plugin_path': PLUGIN, 'plugin_commit': PIN,
-        'plugin_version': '0.7.1', 'host_extension_status': 'not_verified_in_user_host',
+        'plugin_version': '0.3.0', 'host_extension_status': 'not_verified_in_user_host',
         'rust_workspace_implemented': (root / 'crates/mailweft-core/src/lib.rs').is_file(),
         'rust_package_version': version, 'task_counts': dict(sorted(counts.items())),
         'next_task': next_id, 'scope_contract': 'conductor/scope-contract.json',
@@ -120,7 +120,7 @@ The task manifest owns status, prerequisites and acceptance evidence. `conductor
 
 Enron is verification/example data only. `foi-process` is the first consumer; legacy outputs are not an oracle. GraphRAG/model work is optional and cannot block the core.
 
-Pinned Conductor: `{PIN}` at `{PLUGIN}`. Repository setup is audited from artifacts and command manifests; host extension registration on the user's computer is not claimed. Do not rerun generic setup over this context.
+Pinned Conductor: `{PIN}` at `{PLUGIN}`. Repository setup is audited from artifacts and skill manifests; host extension registration on the user's computer is not claimed. Do not rerun generic setup over this context.
 '''
     lines = ['# Executable order — generated from exact task prerequisites', '',
              'Only tasks whose prerequisites are completed appear below. Optional lanes do not gate core release.', '',
@@ -197,7 +197,7 @@ def check(root=ROOT, verify_git=True):
                 errors.append('Conductor submodule origin/path mismatch')
             plugin = root / PLUGIN
             extension = json.loads((plugin / 'plugin.json').read_text())
-            if extension.get('name') != 'conductor' or (plugin / 'VERSION').read_text().strip() != '0.7.1':
+            if extension.get('name') != 'conductor' or (plugin / 'VERSION').read_text().strip() != '0.3.0':
                 errors.append('Pinned extension manifest mismatch')
             for command in ('setup', 'new-track', 'implement', 'status', 'review', 'revert'):
                 text = (plugin / f'skills/conductor-{command}/SKILL.md').read_text()
