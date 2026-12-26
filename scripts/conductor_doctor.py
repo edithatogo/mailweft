@@ -93,7 +93,7 @@ def rendered(root):
     outputs['conductor/tracks.md'] = '\n'.join(registry)
     outputs['conductor/setup_state.json'] = encode({
         'product': 'mailweft', 'context_prepared': True, 'plugin_path': PLUGIN, 'plugin_commit': PIN,
-        'plugin_version': '0.4.1', 'host_extension_status': 'not_verified_in_user_host',
+        'plugin_version': '0.7.1', 'host_extension_status': 'not_verified_in_user_host',
         'rust_workspace_implemented': (root / 'crates/mailweft-core/src/lib.rs').is_file(),
         'rust_package_version': version, 'task_counts': dict(sorted(counts.items())),
         'next_task': next_id, 'scope_contract': 'conductor/scope-contract.json',
