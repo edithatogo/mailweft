@@ -679,6 +679,7 @@ version = "0.1.0-alpha.1"
 dependencies = [
  "chrono",
  "clap",
+ "hex",
  "hmac",
  "mail-parser",
  "process_mining",
