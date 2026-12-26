@@ -1,4 +1,4 @@
-use mailweft_core::{Config, Error, EventView, Permission, RawEmail, convert};
+use mailweft_evidence_checkpoint::{Config, Error, EventView, Permission, RawEmail, convert};
 fn mime() -> String {
     concat!("From: a@example.test\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=x\r\n\r\n",
 "--x\r\nContent-Type: text/plain\r\n\r\nbody\r\n",

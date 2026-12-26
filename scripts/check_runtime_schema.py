@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as directory:
     key.write_bytes(bytes([7]) * 32)
     raw = b'From: Alice <alice@example.test>\r\nTo: bob@example.test\r\nDate: Mon, 02 Nov 2026 09:30:00 +1000\r\n\r\nFictional only.\r\n'
     source.write_bytes(raw)
-    result = subprocess.run(['cargo', 'run', '--quiet', '--offline', '--locked', '-p', 'mailweft-cli', '--', 'convert', '--synthetic', '--scope', 'schema-fixture', '--observed-at', '2026-11-08T00:00:00Z', '--view', 'both', '--key-file', str(key), str(source)], cwd=ROOT, check=True, capture_output=True)
+    result = subprocess.run(['cargo', 'run', '--quiet', '--offline', '--locked', '-p', 'mailweft-evidence-checkpoint', '--', 'convert', '--synthetic', '--scope', 'schema-fixture', '--observed-at', '2026-11-08T00:00:00Z', '--view', 'both', '--key-file', str(key), str(source)], cwd=ROOT, check=True, capture_output=True)
     bundle = json.loads(result.stdout)
     for schema_name, records in [('observed-message', bundle['messages']), ('acquisition-manifest', [bundle['receipt']])]:
         schema = json.loads((ROOT / 'contracts/v1' / f'{schema_name}.schema.json').read_text())
