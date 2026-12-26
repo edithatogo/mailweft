@@ -1,10 +1,10 @@
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::convert_eml;
 
 const RAW: &[u8] = b"From: Alice <alice@example.invalid>\r\nTo: Bob <bob@example.invalid>\r\nCc: Claire <claire@example.invalid>\r\nBcc: Hidden <hidden@example.invalid>\r\nMessage-ID: <m1@example.invalid>\r\nSubject: Review\r\n\r\nPlease review.\r\n";
 
-fn observed() -> chrono::DateTime<Utc> {
-    Utc.with_ymd_and_hms(2026, 11, 9, 1, 2, 3).unwrap()
+fn observed() -> chrono::Timestamp {
+    "2026-11-09T01:02:03Z".parse::<Timestamp>().unwrap()
 }
 
 #[test]
@@ -81,7 +81,7 @@ fn repeated_acquisition_at_new_time_is_a_distinct_observation() {
     let later = convert_eml(
         RAW,
         "mailbox/1",
-        Utc.with_ymd_and_hms(2026, 11, 10, 1, 2, 3).unwrap(),
+        "2026-11-10T01:02:03Z".parse::<Timestamp>().unwrap(),
     )
     .unwrap();
     assert_eq!(first.source_copy_id, later.source_copy_id);

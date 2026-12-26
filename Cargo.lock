@@ -651,8 +651,8 @@ dependencies = [
 name = "mailweft-cli"
 version = "0.7.0"
 dependencies = [
- "chrono",
  "clap",
+ "jiff",
  "mailweft-core",
  "serde",
  "serde_json",
@@ -663,7 +663,7 @@ dependencies = [
 name = "mailweft-core"
 version = "0.7.0"
 dependencies = [
- "chrono",
+ "jiff",
  "mail-parser",
  "process_mining",
  "serde",
@@ -677,10 +677,10 @@ dependencies = [
 name = "mailweft-evidence-checkpoint"
 version = "0.1.0-alpha.1"
 dependencies = [
- "chrono",
  "clap",
  "hex",
  "hmac",
+ "jiff",
  "mail-parser",
  "process_mining",
  "serde",

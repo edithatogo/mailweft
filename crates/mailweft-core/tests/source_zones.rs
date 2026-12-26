@@ -1,4 +1,4 @@
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::{OffsetQuality, ZoneKind, convert_eml, inspect_body_zones};
 
 const RAW: &[u8] = b"From: alice@example.invalid\r\nTo: bob@example.invalid\r\nSubject: Review\r\n\r\nHi Bob,\r\nPlease review the paper.\r\n> Earlier message\r\nKind regards,\r\nAlice\r\n";
@@ -80,7 +80,7 @@ fn no_plaintext_body_yields_no_zones() {
 
 #[test]
 fn source_inspection_does_not_mutate_authoritative_ocel() {
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let at = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     let before = convert_eml(RAW, "copy", at).unwrap();
     let _ = inspect_body_zones(RAW).unwrap();
     let after = convert_eml(RAW, "copy", at).unwrap();
@@ -90,7 +90,7 @@ fn source_inspection_does_not_mutate_authoritative_ocel() {
 #[test]
 fn parser_declares_all_constructed_attachment_objects() {
     let raw = b"From: a@example.invalid\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"m\"\r\n\r\n--m\r\nContent-Type: text/plain\r\n\r\nhello\r\n--m\r\nContent-Type: application/octet-stream\r\nContent-Disposition: attachment; filename=\"doc.bin\"\r\nContent-Transfer-Encoding: base64\r\n\r\nQUJD\r\n--m--\r\n";
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let at = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     let c = convert_eml(raw, "copy", at).unwrap();
     for obj in &c.log.objects {
         let ty = c

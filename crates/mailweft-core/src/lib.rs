@@ -15,7 +15,7 @@ pub use zones::{
     TextPartEvidence, ZoneKind, inspect_body_zones,
 };
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use mail_parser::{AddressList, MessageParser};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -57,7 +57,7 @@ pub struct Attribute {
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ObjectAttribute {
     pub name: String,
-    pub time: DateTime<Utc>,
+    pub time: Timestamp,
     pub value: String,
 }
 
@@ -82,7 +82,7 @@ pub struct Event {
     pub id: String,
     #[serde(rename = "type")]
     pub event_type: String,
-    pub time: DateTime<Utc>,
+    pub time: Timestamp,
     pub attributes: Vec<Attribute>,
     pub relationships: Vec<Relationship>,
 }
@@ -157,7 +157,7 @@ fn push_address_links(
 pub fn convert_eml(
     raw: &[u8],
     source_id: &str,
-    observed_at: DateTime<Utc>,
+    observed_at: Timestamp,
 ) -> Result<Conversion, Error> {
     if raw.is_empty() || raw.len() > MAX_EML_BYTES {
         return Err(Error::InvalidSource);
@@ -252,7 +252,7 @@ pub fn convert_eml(
         "event_{}",
         identity(
             "source-observation",
-            &format!("{source_copy_id}\\0{}", observed_at.to_rfc3339())
+            &format!("{source_copy_id}\\0{}", observed_at.to_string())
         )
     );
 

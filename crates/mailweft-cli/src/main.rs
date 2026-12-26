@@ -1,8 +1,8 @@
 //! Offline CLI. Source capture and archival preservation remain external responsibilities.
 mod reconcile;
 
-use chrono::{DateTime, Utc};
 use clap::{Parser, Subcommand, error::ErrorKind};
+use jiff::Timestamp;
 use mailweft_core::source::{
     MAX_ENVELOPE_BYTES, MAX_SOURCE_BYTES, convert_with_envelope, parse_envelope_json,
     read_bounded_file,
@@ -49,7 +49,7 @@ enum CliCommand {
     Legacy(Vec<String>),
 }
 
-fn parse_instant(value: &str) -> Result<DateTime<Utc>, &'static str> {
+fn parse_instant(value: &str) -> Result<Timestamp, &'static str> {
     DateTime::parse_from_rfc3339(value)
         .map(|dt| dt.with_timezone(&Utc))
         .map_err(|_| "observed-at must be an RFC3339 instant")

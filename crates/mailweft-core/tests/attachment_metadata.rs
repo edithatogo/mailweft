@@ -1,9 +1,9 @@
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::{SourceInput, convert_batch, convert_eml};
 
 const MIME: &[u8] = b"From: a@example.invalid\r\nTo: b@example.invalid\r\nSubject: Report\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"piece\"\r\n\r\n--piece\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nPlease review.\r\n--piece\r\nContent-Type: text/plain; name=\"report.txt\"\r\nContent-Disposition: attachment; filename=\"report.txt\"\r\nContent-Transfer-Encoding: base64\r\n\r\nSEVMTE8=\r\n--piece--\r\n";
-fn at() -> chrono::DateTime<Utc> {
-    Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap()
+fn at() -> chrono::Timestamp {
+    "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap()
 }
 
 #[test]
@@ -52,7 +52,7 @@ fn attachment_has_safe_metadata_and_no_filename_or_body_leak() {
 }
 #[test]
 fn repeated_source_observation_merges_attachment_attribute_history() {
-    let next = Utc.with_ymd_and_hms(2026, 11, 10, 7, 0, 0).unwrap();
+    let next = "2026-11-10T07:00:00Z".parse::<Timestamp>().unwrap();
     let sources = [
         SourceInput {
             raw: MIME,

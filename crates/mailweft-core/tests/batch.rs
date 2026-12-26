@@ -1,10 +1,10 @@
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::{SourceInput, convert_batch};
 
 const RAW: &[u8] =
     b"From: a@example.invalid\r\nTo: b@example.invalid\r\nSubject: test\r\n\r\nhello";
-fn at() -> chrono::DateTime<Utc> {
-    Utc.with_ymd_and_hms(2026, 11, 9, 0, 0, 0).unwrap()
+fn at() -> chrono::Timestamp {
+    "2026-11-09T00:00:00Z".parse::<Timestamp>().unwrap()
 }
 
 #[test]

@@ -1,5 +1,5 @@
 //! Deterministic malformed-input smoke tests. This is NOT coverage-guided fuzzing.
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::{convert_eml, inspect_body_zones};
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
@@ -36,7 +36,7 @@ fn mutated(seed: u64) -> Vec<u8> {
 
 #[test]
 fn synthetic_mime_mutations_never_panic_or_emit_oversized_source() {
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let at = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     for seed in 0..256 {
         let candidate = mutated(seed);
         let result = catch_unwind(AssertUnwindSafe(|| {

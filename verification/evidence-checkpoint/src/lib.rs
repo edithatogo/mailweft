@@ -4,7 +4,7 @@ mod identity;
 mod parser;
 mod pipeline;
 mod projection;
-use chrono::{DateTime, FixedOffset};
+use jiff::Zoned;
 pub use pipeline::convert;
 pub use process_mining::core::event_data::object_centric::OCEL;
 use serde::{Deserialize, Serialize};
@@ -28,7 +28,7 @@ pub enum Permission {
 pub struct RawEmail {
     pub bytes: Vec<u8>,
     pub source_ref: String,
-    pub observed_at: DateTime<FixedOffset>,
+    pub observed_at: Zoned,
     pub permission: Permission,
 }
 
@@ -89,9 +89,9 @@ pub struct ObservedMessage {
     pub message_candidate_id: String,
     pub source_sha256: String,
     pub source_kind: String,
-    pub observed_at: DateTime<FixedOffset>,
-    pub header_date: Option<DateTime<FixedOffset>>,
-    pub source_received_at: Option<DateTime<FixedOffset>>,
+    pub observed_at: Zoned,
+    pub header_date: Option<Zoned>,
+    pub source_received_at: Option<Zoned>,
     pub header_message_id_hash: Option<String>,
     pub source_ref: Option<String>,
     pub observation_state: String,

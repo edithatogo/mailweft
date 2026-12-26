@@ -1,5 +1,5 @@
 //! Synthetic malformed mail must preserve source identity and valid OCEL links.
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use mailweft_core::ocel_validate::validate_ocel;
 use mailweft_core::source::parse_envelope_json;
 use mailweft_core::{convert_eml, inspect_body_zones};
@@ -9,7 +9,7 @@ pub fn check(data: &[u8]) {
     if data.len() > 65_536 {
         return;
     }
-    let observed: DateTime<Utc> = "2026-01-01T00:00:00Z"
+    let observed: Timestamp = "2026-01-01T00:00:00Z"
         .parse()
         .expect("fixed synthetic instant");
     let first = convert_eml(data, "synthetic:fuzz:one", observed);

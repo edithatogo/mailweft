@@ -1,6 +1,6 @@
 //! Supplied-source integrity contracts. No acquisition, authorisation or attestation.
 use crate::{Conversion, MAX_EML_BYTES, convert_eml, digest, identity};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
 use std::{fmt, fs, io::Read, path::Path};
 
@@ -39,7 +39,7 @@ pub struct SourceEnvelope {
     pub source_id: String,
     pub source_sha256: String,
     pub byte_length: u64,
-    pub observed_at: DateTime<Utc>,
+    pub observed_at: Timestamp,
     pub fidelity: SourceFidelity,
     pub coverage_claim: CoverageClaim,
     pub producer: SourceProducer,
@@ -57,7 +57,7 @@ pub struct SourceReceipt {
     pub schema_version: String,
     pub source_sha256: String,
     pub byte_length: u64,
-    pub observed_at: DateTime<Utc>,
+    pub observed_at: Timestamp,
     pub source_copy_id: String,
     pub message_candidate_id: String,
     pub observation_event_id: String,
