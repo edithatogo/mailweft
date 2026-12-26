@@ -19,4 +19,4 @@ The task manifest owns status, prerequisites and acceptance evidence. `conductor
 
 Enron is verification/example data only. `foi-process` is the first consumer; legacy outputs are not an oracle. GraphRAG/model work is optional and cannot block the core.
 
-Pinned Conductor: `7a5c560a4fdf5297be58594cc37527eb12790272` at `.agents/plugins/conductor`. Repository setup is audited from artifacts and command manifests; host extension registration on the user's computer is not claimed. Do not rerun generic setup over this context.
+Pinned Conductor: `6e8f9a860bcdd6a2c423473c12e745200688c633` at `.agents/plugins/conductor`. Repository setup is audited from artifacts and skill manifests; host extension registration on the user's computer is not claimed. Do not rerun generic setup over this context.

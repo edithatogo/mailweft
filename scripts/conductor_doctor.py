@@ -10,7 +10,7 @@ import subprocess
 import tomllib
 
 ROOT = Path(__file__).resolve().parent.parent
-PIN = '7a5c560a4fdf5297be58594cc37527eb12790272'
+PIN = '6e8f9a860bcdd6a2c423473c12e745200688c633'
 PLUGIN = '.agents/plugins/conductor'
 MARK = {'not_started': ' ', 'in_progress': '~', 'blocked': '~', 'completed': 'x'}
 
@@ -93,7 +93,7 @@ def rendered(root):
     outputs['conductor/tracks.md'] = '\n'.join(registry)
     outputs['conductor/setup_state.json'] = encode({
         'product': 'mailweft', 'context_prepared': True, 'plugin_path': PLUGIN, 'plugin_commit': PIN,
-        'plugin_version': '0.4.1', 'host_extension_status': 'not_verified_in_user_host',
+        'plugin_version': '0.7.1', 'host_extension_status': 'not_verified_in_user_host',
         'rust_workspace_implemented': (root / 'crates/mailweft-core/src/lib.rs').is_file(),
         'rust_package_version': version, 'task_counts': dict(sorted(counts.items())),
         'next_task': next_id, 'scope_contract': 'conductor/scope-contract.json',
@@ -196,12 +196,12 @@ def check(root=ROOT, verify_git=True):
             if PLUGIN not in config or 'https://github.com/gemini-cli-extensions/conductor.git' not in config:
                 errors.append('Conductor submodule origin/path mismatch')
             plugin = root / PLUGIN
-            extension = json.loads((plugin / 'gemini-extension.json').read_text())
-            if extension.get('name') != 'conductor' or extension.get('version') != '0.4.1':
+            extension = json.loads((plugin / 'plugin.json').read_text())
+            if extension.get('name') != 'conductor' or (plugin / 'VERSION').read_text().strip() != '0.7.1':
                 errors.append('Pinned extension manifest mismatch')
-            for command in ('setup', 'newTrack', 'implement', 'status', 'review', 'revert'):
-                obj = tomllib.loads((plugin / f'commands/conductor/{command}.toml').read_text())
-                if not obj.get('prompt') or not obj.get('description'): errors.append(f'Invalid upstream command: {command}')
+            for command in ('setup', 'new-track', 'implement', 'status', 'review', 'revert'):
+                text = (plugin / f'skills/conductor-{command}/SKILL.md').read_text()
+                if not text.strip(): errors.append(f'Invalid upstream command: {command}')
         except (OSError, ValueError, subprocess.CalledProcessError):
             errors.append('Conductor checkout/integrity unavailable; initialize the pinned submodule, do not claim host installation')
     return errors
