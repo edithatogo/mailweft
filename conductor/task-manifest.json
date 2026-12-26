@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.2.0",
-  "execution_rule": "One eligible task per invocation; prerequisites use exact task IDs. Core release closure excludes corpus/enrichment/research/integration lanes.",
+  "schema_version": "1.3.0",
+  "execution_rule": "Resume one eligible task; canonical statuses and exact prerequisites drive generated Conductor context. Optional lanes never block the core.",
   "tasks": [
     {
       "id": "T00.01",
@@ -9,12 +9,13 @@
       "status": "completed",
       "depends_on": [],
       "allowed_paths": [
-        "docs/DEPENDENCIES.md"
+        "docs/DEPENDENCIES.md",
+        "docs/dependency-inventory.json"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "Validate upstream source licences; no unlicensed code copied. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/00_foundation/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T00.01: <concise result>",
       "requirements": [
         "R10",
@@ -23,7 +24,23 @@
         "R15"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Resolved direct dependencies and declared SPDX/source licence file hashes inventoried from locked Cargo metadata.",
+        "remaining": "Transitive vulnerabilities and wider candidate evaluation are separate tasks.",
+        "files": [
+          "docs/DEPENDENCIES.md",
+          "docs/dependency-inventory.json"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T00.02",
@@ -58,13 +75,13 @@
         "T00.01"
       ],
       "allowed_paths": [
-        "AGENTS.md",
-        ".gitignore"
+        ".gitignore",
+        "AGENTS.md"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "No real-data files trackable by default. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/00_foundation/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T00.03: <concise result>",
       "requirements": [
         "R10",
@@ -73,12 +90,28 @@
         "R15"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Source/capture/FOI boundaries and private-data exclusions are recorded; representative ignore rules are checked.",
+        "remaining": "Ignore rules are not a data-loss prevention classifier; deliberately staged material still needs review.",
+        "files": [
+          "AGENTS.md",
+          ".gitignore"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T00.04",
       "track": "00_foundation",
-      "title": "Create minimal Rust workspace with mailweft-core and mailweft-cli",
+      "title": "Maintain the minimal mailweft-core and CLI Rust workspace",
       "status": "completed",
       "depends_on": [
         "T00.01",
@@ -86,12 +119,14 @@
       ],
       "allowed_paths": [
         "Cargo.toml",
-        "crates/*"
+        "crates/*",
+        "crates/mailweft-cli/Cargo.toml",
+        "crates/mailweft-core/Cargo.toml"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
-      "acceptance": "cargo metadata --no-deps, locked native tests and fmt pass for two packages. Components remain modules; no unused microcrates, Enron, FOI, Python, model or graph core dependency.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
+      "acceptance": "Locked cargo metadata and workspace tests pass for the two existing generic Rust packages; no duplicate proposed crate.",
       "evidence_path": "conductor/tracks/00_foundation/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T00.04: <concise result>",
       "requirements": [
         "R10",
@@ -100,7 +135,24 @@
         "R15"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "The two-package Rust workspace exists and builds; no duplicate proposed crate is required.",
+        "remaining": "Keep the existing mailweft-core/CLI names; do not recreate the original email-ocel scaffold.",
+        "files": [
+          "Cargo.toml",
+          "crates/mailweft-core/Cargo.toml",
+          "crates/mailweft-cli/Cargo.toml"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T00.05",
@@ -111,13 +163,13 @@
         "T00.04"
       ],
       "allowed_paths": [
-        "rust-toolchain.toml",
-        "Cargo.lock"
+        "Cargo.lock",
+        "rust-toolchain.toml"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "Locked build reproducible on chosen toolchain. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/00_foundation/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T00.05: <concise result>",
       "requirements": [
         "R10",
@@ -126,54 +178,103 @@
         "R15"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Tested Rust 1.99.1 toolchain and dependency resolution are pinned.",
+        "remaining": "Future upgrades require an explicit qualification change.",
+        "files": [
+          "rust-toolchain.toml",
+          "Cargo.lock"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T00.06",
       "track": "00_foundation",
       "title": "Add CI synthetic lint/test/contract and dependency security scans",
-      "status": "blocked",
+      "status": "in_progress",
       "depends_on": [
         "T00.05"
       ],
       "allowed_paths": [
-        ".github/workflows/rust.yml",
+        ".github/workflows/ci.yml",
         ".github/workflows/planning-checks.yml",
-        "deny.toml",
-        "Cargo.toml",
-        "Cargo.lock",
-        "docs/DEPENDENCIES.md"
+        ".github/workflows/rust-core.yml",
+        ".github/workflows/fuzz.yml",
+        "fuzz/**",
+        "crates/mailweft-core/tests/fuzz_regressions.rs",
+        "crates/mailweft-core/tests/support/fuzz_contract.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "CI requires no real mailbox/corpus data. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/00_foundation/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T00.06: <concise result>",
       "requirements": [
         "R10",
         "R12",
         "R13",
-        "R15"
+        "R15",
+        "R11"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md",
-      "blocker": "https://github.com/edithatogo/mailweft/issues/4"
+      "implementation": {
+        "summary": "Read-only synthetic Rust, contracts, planning and Conductor checks run in CI. User-approved synthetic boundary fuzzing adds shared native invariants, an isolated pinned libFuzzer target, and bounded PR/weekly execution.",
+        "remaining": "Dedicated dependency advisory/security scanning, hosted CI on the final fuzz commit and wider resource/release qualification remain open.",
+        "files": [
+          ".github/workflows/rust-core.yml",
+          ".github/workflows/planning-checks.yml",
+          ".github/workflows/fuzz.yml",
+          "fuzz/README.md",
+          "fuzz/Cargo.toml",
+          "fuzz/Cargo.lock",
+          "fuzz/run.sh",
+          "fuzz/fuzz_targets/email_bytes.rs",
+          "crates/mailweft-core/tests/fuzz_regressions.rs",
+          "crates/mailweft-core/tests/support/fuzz_contract.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check",
+          "cargo +1.99.1 test --locked -p mailweft-core --test fuzz_regressions",
+          "bash fuzz/run.sh 30"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)",
+          "fuzz/README.md (synthetic source policy, invariant definitions, exact budgets and reproduction); native fuzz_regressions: 2 passed, 0 failed on Rust 1.99.1; campaign/hosted receipts are recorded separately",
+          "fuzz/validation.json: native workspace tests/fmt/scoped Clippy and the local ASan campaign passed; local LeakSanitizer unavailable; final hosted CI pending."
+        ]
+      }
     },
     {
       "id": "T00.07",
       "track": "00_foundation",
       "title": "Verify Conductor submodule and project context integrity",
-      "status": "not_started",
+      "status": "completed",
       "depends_on": [
-        "T00.06"
+        "T00.04",
+        "T00.05"
       ],
       "allowed_paths": [
-        "scripts/check_conductor.sh"
+        "GEMINI.md",
+        "docs/CONDUCTOR-SETUP.md",
+        "scripts/check_conductor.sh",
+        "scripts/conductor_doctor.py"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
-      "acceptance": "gitlink/tag/sha and track files verified. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
+      "acceptance": "Conductor doctor validates real pinned checkout, command TOMLs, all track artifacts and synchronized status; no user-host installation claim.",
       "evidence_path": "conductor/tracks/00_foundation/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T00.07: <concise result>",
       "requirements": [
         "R10",
@@ -181,26 +282,94 @@
         "R13",
         "R15"
       ],
-      "lane": "core"
+      "lane": "core",
+      "implementation": {
+        "summary": "Pinned gitlink, actual checkout, upstream command manifests and generated project/track context are checked.",
+        "remaining": "Host extension registration on the user computer is explicitly unverified, not a repository prerequisite.",
+        "files": [
+          "scripts/conductor_doctor.py",
+          "docs/CONDUCTOR-SETUP.md",
+          "GEMINI.md"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
+    },
+    {
+      "id": "T00.08",
+      "track": "00_foundation",
+      "title": "Adopt the immutable read-only merge-conflict observer",
+      "status": "blocked",
+      "depends_on": [
+        "T00.07"
+      ],
+      "allowed_paths": [
+        ".github/workflows/merge-conflict-reconcile.yml",
+        "conductor/tracks/00_foundation/merge-conflict-detector-adoption-20261202.md",
+        "conductor/task-manifest.json",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/tracks/00_foundation/metadata.json",
+        "conductor/tracks/00_foundation/plan.md",
+        "conductor/tracks/00_foundation/evidence.md",
+        "docs/EXECUTION-ORDER.md"
+      ],
+      "action": "Integrate the scoped observer and this task registration through the existing shared-manifest owners. Preserve all other task rows and statuses; do not close T00.06 or broaden its workflow scope. Run the exact immutable-source and native gates, then record current evidence before acceptance.",
+      "acceptance": "Only the P8 reviewed source-only caller is added; explicit read-only permissions, no caller-code checkout or inherited secrets, bounded shared timeout and self-event guard are verified. Generated Conductor context agrees with the manifest. Existing locked Rust, independent import, actual-output schema, formatting, Clippy and exact-head hosted gates must pass before acceptance; absence is BLOCKED, never passed.",
+      "evidence_path": "conductor/tracks/00_foundation/evidence.md",
+      "tests": "python3 scripts/validate_scaffold.py; python3 scripts/conductor_doctor.py --check; python3 -m unittest discover -s scripts -p \"test_conductor_*.py\"; actionlint .github/workflows/merge-conflict-reconcile.yml; zizmor --offline --persona pedantic --format plain .github/workflows/merge-conflict-reconcile.yml; cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; cargo clippy --locked --workspace --all-targets --all-features -- -D warnings",
+      "commit": "T00.08: adopt source-pinned merge-conflict observer",
+      "requirements": [
+        "R10",
+        "R12",
+        "R15",
+        "R47"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "Prepared the additive immutable observer and exact T00.08 registration in a separate proposal worktree. This is a shared change for the existing canonical-manifest integration owners; no existing task was reclassified.",
+        "remaining": "Not accepted: reconcile this shared registration with PR26/draft PR3; Rust 1.99.1 and Cargo are unavailable locally, so the unchanged locked Rust/import/actual-output/format/Clippy gates and final exact-head hosted checks remain unverified. Observe receiving-branch execution before claiming deployment. No source rights, mailbox, model or FOI integration authority is added.",
+        "files": [
+          ".github/workflows/merge-conflict-reconcile.yml",
+          "conductor/tracks/00_foundation/merge-conflict-detector-adoption-20261202.md"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p \"test_conductor_*.py\"",
+          "actionlint .github/workflows/merge-conflict-reconcile.yml",
+          "zizmor --offline --persona pedantic --format plain .github/workflows/merge-conflict-reconcile.yml"
+        ],
+        "evidence": [
+          "conductor/tracks/00_foundation/merge-conflict-detector-adoption-20261202.md"
+        ]
+      }
     },
     {
       "id": "T01.01",
       "track": "01_ingestion",
       "title": "Implement source envelope types and bounded file reader",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "T00.05",
         "T00.03"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/lib.rs",
-        "crates/mailweft-core/src/pipeline.rs",
-        "crates/mailweft-cli/src/main.rs"
+        "crates/mailweft-core/src/source.rs",
+        "crates/mailweft-core/tests/source_integrity.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "Hash byte-exact source content; source only local. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/01_ingestion/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T01.01: <concise result>",
       "requirements": [
         "R01",
@@ -210,7 +379,23 @@
         "R11"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Versioned source envelopes, byte integrity receipts and counted input readers are implemented.",
+        "remaining": "Rights/time/coverage remain caller assertions; hostile path races remain out of scope.",
+        "files": [
+          "crates/mailweft-core/src/source.rs",
+          "crates/mailweft-core/tests/source_integrity.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T01.02",
@@ -241,17 +426,19 @@
       "id": "T01.03",
       "track": "01_ingestion",
       "title": "Integrate mail-parser with error map",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
-        "T01.02"
+        "T01.01"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/parser.rs"
+        "crates/mailweft-core/src/lib.rs",
+        "crates/mailweft-core/src/parser.rs",
+        "crates/mailweft-core/src/source.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "Malformed samples reject with stable codes. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/01_ingestion/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T01.03: <concise result>",
       "requirements": [
         "R01",
@@ -262,7 +449,23 @@
         "R48"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Pinned MIME parser is integrated with stable conversion/source diagnostics and negative fixtures.",
+        "remaining": "This task does not certify every malformed MIME edge case or full parser fuzzing.",
+        "files": [
+          "crates/mailweft-core/src/lib.rs",
+          "crates/mailweft-core/src/source.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T01.04",
@@ -273,12 +476,14 @@
         "T01.03"
       ],
       "allowed_paths": [
+        "crates/mailweft-core/src/header_claims.rs",
+        "crates/mailweft-core/src/lib.rs",
         "crates/mailweft-core/src/message.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Synthetic multipart EML matches expected structure. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/01_ingestion/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T01.04: <concise result>",
       "requirements": [
         "R01",
@@ -288,23 +493,41 @@
         "R11"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "From/Sender/To/Cc/Bcc/Reply-To and claimed Date/message identifiers are projected.",
+        "remaining": "Resent/envelope evidence, unresolved groups, full address edge cases and comprehensive source spans remain.",
+        "files": [
+          "crates/mailweft-core/src/header_claims.rs",
+          "crates/mailweft-core/src/lib.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T01.05",
       "track": "01_ingestion",
       "title": "Separate header time from source observation and source receipt",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
-        "T01.04"
+        "T01.03"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/time.rs"
+        "crates/mailweft-core/src/header_claims.rs",
+        "crates/mailweft-core/src/time.rs",
+        "crates/mailweft-core/tests/header_claims.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "No incorrect delivery/sent event. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/01_ingestion/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T01.05: <concise result>",
       "requirements": [
         "R01",
@@ -314,23 +537,41 @@
         "R11"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Claimed header Date and caller observation time remain distinct; no fabricated delivery event.",
+        "remaining": "Independent verified transport timestamps require separate source evidence.",
+        "files": [
+          "crates/mailweft-core/src/header_claims.rs",
+          "crates/mailweft-core/tests/header_claims.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T01.06",
       "track": "01_ingestion",
       "title": "Extract bounded attachment metadata, never execute or fetch",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "T01.05"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/mime.rs"
+        "crates/mailweft-core/src/attachments.rs",
+        "crates/mailweft-core/src/mime.rs",
+        "crates/mailweft-core/tests/attachment_metadata.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "No remote fetch and no payload logging. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/01_ingestion/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T01.06: <concise result>",
       "requirements": [
         "R01",
@@ -340,23 +581,41 @@
         "R11"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Bounded source-derived attachment metadata is emitted without fetching/executing/logging payloads.",
+        "remaining": "Content extraction, MIME adversarial corpus validation and content verification are separate work.",
+        "files": [
+          "crates/mailweft-core/src/attachments.rs",
+          "crates/mailweft-core/tests/attachment_metadata.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T01.07",
       "track": "01_ingestion",
       "title": "Emit canonical acquisition manifest with complete/partial status",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "T01.06"
       ],
       "allowed_paths": [
+        "crates/mailweft-cli/tests/corpus_reconciliation.rs",
+        "crates/mailweft-core/src/corpus.rs",
         "crates/mailweft-core/src/manifest.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
-      "acceptance": "Input=accepted+rejected, hash valid. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
+      "acceptance": "Supplied equals accepted plus rejected; deterministic manifest and explicit partial projection; no rejected source becomes an event.",
       "evidence_path": "conductor/tracks/01_ingestion/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T01.07: <concise result>",
       "requirements": [
         "R01",
@@ -366,23 +625,40 @@
         "R11"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Each supplied slot has an accepted/rejected outcome, deterministic manifest digest and explicit partial/withheld projection.",
+        "remaining": "Completeness covers only the supplied selection; automatic discovery, streaming and archival attestation remain separate.",
+        "files": [
+          "crates/mailweft-core/src/corpus.rs",
+          "crates/mailweft-cli/tests/corpus_reconciliation.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T01.08",
       "track": "01_ingestion",
-      "title": "Add CLI ingest and non-sensitive diagnostic output",
-      "status": "in_progress",
+      "title": "Expose supplied-email and selection-reconciliation CLI with non-sensitive diagnostics",
+      "status": "completed",
       "depends_on": [
         "T01.07"
       ],
       "allowed_paths": [
-        "crates/mailweft-cli/src/main.rs"
+        "crates/mailweft-cli/src/main.rs",
+        "crates/mailweft-cli/src/reconcile.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
-      "acceptance": "cargo run ingest fixture works offline. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
+      "acceptance": "Single/batch/convert-evidence/reconcile fictional fixtures run offline with documented exit codes and bounded input.",
       "evidence_path": "conductor/tracks/01_ingestion/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T01.08: <concise result>",
       "requirements": [
         "R01",
@@ -392,23 +668,41 @@
         "R11"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Offline CLI covers supplied single/batch emails, source verification and selection reconciliation with non-sensitive diagnostics.",
+        "remaining": "The command is reconcile rather than the originally proposed ingest; no acquisition/recursion is implied.",
+        "files": [
+          "crates/mailweft-cli/src/main.rs",
+          "crates/mailweft-cli/src/reconcile.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T02.01",
       "track": "02_identity",
       "title": "Implement domain-separated stable identity types",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "T01.08"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/identity.rs"
+        "crates/mailweft-core/src/identity.rs",
+        "crates/mailweft-core/src/lib.rs",
+        "crates/mailweft-core/tests/conversion.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "Same bytes+config => same ID; no raw identity in output. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/02_identity/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T02.01: <concise result>",
       "requirements": [
         "R04",
@@ -417,23 +711,41 @@
         "R19"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Domain-separated deterministic IDs have source-copy and event tests; raw identifiers are not emitted.",
+        "remaining": "Hashes are pseudonyms, not anonymity; keyed/scoped identity is a separate hardening step.",
+        "files": [
+          "crates/mailweft-core/src/lib.rs",
+          "crates/mailweft-core/tests/conversion.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T02.02",
       "track": "02_identity",
       "title": "Differentiate source copies and logical message candidates",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "T02.01"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/copies.rs"
+        "crates/mailweft-core/src/batch.rs",
+        "crates/mailweft-core/src/copies.rs",
+        "crates/mailweft-core/tests/batch.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "Two custodians retain separate copies. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/02_identity/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T02.02: <concise result>",
       "requirements": [
         "R04",
@@ -442,23 +754,41 @@
         "R19"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Distinct custodians retain source copies while exact-byte message candidates can be shared.",
+        "remaining": "Near-duplicate and content-semantic identity resolution remain separate.",
+        "files": [
+          "crates/mailweft-core/src/batch.rs",
+          "crates/mailweft-core/tests/batch.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T02.03",
       "track": "02_identity",
       "title": "Handle missing and colliding Message-ID values",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "T02.02"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/dedup.rs"
+        "crates/mailweft-core/src/dedup.rs",
+        "crates/mailweft-core/src/header_claims.rs",
+        "crates/mailweft-core/tests/thread_candidates.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Acceptance recorded. Do not repeat implementation; protect it with the listed regressions.",
       "acceptance": "No silent data loss or overwrite. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/02_identity/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T02.03: <concise result>",
       "requirements": [
         "R04",
@@ -467,7 +797,23 @@
         "R19"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Missing/colliding Message-ID claims do not overwrite distinct raw messages or force ambiguous parent links.",
+        "remaining": "Full legacy-address and broader threading inference are not included.",
+        "files": [
+          "crates/mailweft-core/src/header_claims.rs",
+          "crates/mailweft-core/tests/thread_candidates.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T02.04",
@@ -478,12 +824,14 @@
         "T02.03"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/parties.rs"
+        "crates/mailweft-core/src/lib.rs",
+        "crates/mailweft-core/src/parties.rs",
+        "crates/mailweft-core/tests/rust4pm_interop.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Roles round-trip without duplicates introduced. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/02_identity/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T02.04: <concise result>",
       "requirements": [
         "R04",
@@ -495,23 +843,41 @@
         "R41"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Observed participant qualifiers and independent-import checks exist.",
+        "remaining": "Complete role-value roundtrip, Bcc disclosure controls and empty/unknown states need stronger qualification.",
+        "files": [
+          "crates/mailweft-core/tests/rust4pm_interop.rs",
+          "crates/mailweft-core/src/lib.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T02.05",
       "track": "02_identity",
       "title": "Implement RFC References and In-Reply-To thread graph",
-      "status": "not_started",
+      "status": "in_progress",
       "depends_on": [
         "T02.04"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/src/threads.rs"
+        "crates/mailweft-core/src/batch.rs",
+        "crates/mailweft-core/src/threads.rs",
+        "crates/mailweft-core/tests/thread_candidates.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Truth graph fixtures pass. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/02_identity/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T02.05: <concise result>",
       "requirements": [
         "R04",
@@ -519,7 +885,24 @@
         "R06",
         "R19"
       ],
-      "lane": "core"
+      "lane": "core",
+      "implementation": {
+        "summary": "Unique observed In-Reply-To targets are labelled candidate edges; missing and ambiguous targets abstain.",
+        "remaining": "Reference-chain reconstruction, cycles, incomplete sources and externally adjudicated accuracy remain.",
+        "files": [
+          "crates/mailweft-core/src/batch.rs",
+          "crates/mailweft-core/tests/thread_candidates.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T02.06",
@@ -602,25 +985,43 @@
         "T02.08"
       ],
       "allowed_paths": [
+        "crates/mailweft-core/Cargo.toml",
+        "crates/mailweft-core/tests/rust4pm_interop.rs",
         "docs/OCEL_COMPAT.md"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Exact version and capabilities documented. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/03_ocel/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T03.01: <concise result>",
       "requirements": [
         "R07",
         "R08"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Rust4PM 0.6.2 is pinned and independently imports the emitted JSON fixtures.",
+        "remaining": "Full supported-format/API compatibility audit remains open.",
+        "files": [
+          "crates/mailweft-core/Cargo.toml",
+          "crates/mailweft-core/tests/rust4pm_interop.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T03.02",
       "track": "03_ocel",
       "title": "Define type and qualifier vocabulary in mapping contract",
-      "status": "in_progress",
+      "status": "not_started",
       "depends_on": [
         "T03.01"
       ],
@@ -636,8 +1037,7 @@
         "R07",
         "R08"
       ],
-      "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "lane": "core"
     },
     {
       "id": "T03.03",
@@ -648,19 +1048,35 @@
         "T03.02"
       ],
       "allowed_paths": [
+        "crates/mailweft-core/src/lib.rs",
         "crates/mailweft-core/src/ocel.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "One source copy not falsely equal message delivered. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/03_ocel/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T03.03: <concise result>",
       "requirements": [
         "R07",
         "R08"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Stage 1 source-copy, message, address and attachment objects/events are projected.",
+        "remaining": "The wider mapping contract and complete typed-value parity are not yet accepted.",
+        "files": [
+          "crates/mailweft-core/src/lib.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T03.04",
@@ -671,41 +1087,78 @@
         "T03.03"
       ],
       "allowed_paths": [
-        "crates/mailweft-cli/src/export.rs"
+        "crates/mailweft-cli/src/export.rs",
+        "crates/mailweft-core/src/lib.rs",
+        "crates/mailweft-core/tests/rust4pm_interop.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Independent import succeeds. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/03_ocel/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T03.04: <concise result>",
       "requirements": [
         "R07",
         "R08"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Portable JSON projection imports through Rust4PM without a mandatory Rust4PM runtime dependency.",
+        "remaining": "Full OCEL typed-value/export parity and the canonical-representation decision require resolution.",
+        "files": [
+          "crates/mailweft-core/src/lib.rs",
+          "crates/mailweft-core/tests/rust4pm_interop.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T03.05",
       "track": "03_ocel",
       "title": "Round-trip variable object attributes + typed values",
-      "status": "not_started",
+      "status": "in_progress",
       "depends_on": [
         "T03.04"
       ],
       "allowed_paths": [
+        "crates/mailweft-core/src/batch.rs",
+        "crates/mailweft-core/tests/attachment_metadata.rs",
         "crates/mailweft-core/tests/ocel_roundtrip.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "No dropped type/change history. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/03_ocel/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T03.05: <concise result>",
       "requirements": [
         "R07",
         "R08"
       ],
-      "lane": "core"
+      "lane": "core",
+      "implementation": {
+        "summary": "Time-qualified attachment attribute histories are merged and imported.",
+        "remaining": "Current attributes are strings; heterogeneous primitive values and full roundtrips remain.",
+        "files": [
+          "crates/mailweft-core/src/batch.rs",
+          "crates/mailweft-core/tests/attachment_metadata.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T03.06",
@@ -716,19 +1169,35 @@
         "T03.05"
       ],
       "allowed_paths": [
-        "crates/mailweft-core/tests/ocel_relations.rs"
+        "crates/mailweft-core/tests/ocel_relations.rs",
+        "crates/mailweft-core/tests/rust4pm_interop.rs"
       ],
-      "action": "Write or modify the named capability; first create a narrowly scoped synthetic test or document assertion, then implement the minimal change.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Equality of relation count and qualifiers. Run targeted `cargo test` and `cargo fmt --check` once Cargo exists; until then verify document syntax and mark runtime checks BLOCKED.",
       "evidence_path": "conductor/tracks/03_ocel/evidence.md",
-      "tests": "Run targeted cargo test + cargo fmt when rust workspace and toolchain exist; for docs only run scripts/validate_scaffold.py; missing prerequisites => blocked",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T03.06: <concise result>",
       "requirements": [
         "R07",
         "R08"
       ],
       "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "implementation": {
+        "summary": "Observed and candidate E2O/O2O relationships have independent-import regression tests.",
+        "remaining": "Complete value/qualifier/multiplicity roundtrip equality remains to be tested.",
+        "files": [
+          "crates/mailweft-core/tests/rust4pm_interop.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T03.07",
@@ -756,7 +1225,7 @@
       "id": "T03.08",
       "track": "03_ocel",
       "title": "Add loss ledger and format compatibility matrix",
-      "status": "in_progress",
+      "status": "not_started",
       "depends_on": [
         "T03.07"
       ],
@@ -773,8 +1242,7 @@
         "R08",
         "R42"
       ],
-      "lane": "core",
-      "execution_evidence": "conductor/execution/20261108-core-slice.md"
+      "lane": "core"
     },
     {
       "id": "T04.01",
@@ -1141,19 +1609,21 @@
       "id": "T05b.01",
       "track": "05b_email-structure",
       "title": "Define nested email zone/participant contracts and Rust serde types",
-      "status": "not_started",
+      "status": "in_progress",
       "depends_on": [
         "T05.02"
       ],
       "allowed_paths": [
-        "crates/mailweft-semantics/src/zones_contract.rs",
+        "contracts/v1/body-evidence.schema.json",
         "contracts/v1/email-zone.schema.json",
-        "contracts/v1/intext-participant.schema.json"
+        "contracts/v1/intext-participant.schema.json",
+        "crates/mailweft-core/src/zones.rs",
+        "crates/mailweft-semantics/src/zones_contract.rs"
       ],
-      "action": "Write a failing deterministic synthetic fixture, implement only the named function, and log exact test evidence; no real email content.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Synthetic JSON fixtures accepted/rejected by Draft 2020-12 and Rust serde; no raw body strings in evidence outputs.",
       "evidence_path": "conductor/tracks/05b_email-structure/evidence.md",
-      "tests": "Run targeted cargo tests/fmt where workspace exists; otherwise mark BLOCKED and run scripts/validate_scaffold.py only for documentation",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T05b.01: <concise result>",
       "requirements": [
         "R27",
@@ -1161,23 +1631,42 @@
         "R29",
         "R31"
       ],
-      "lane": "enrichment"
+      "lane": "enrichment",
+      "implementation": {
+        "summary": "Implementation-specific BodyEvidence separates content/origin and exact/derived provenance.",
+        "remaining": "The proposed nested email-zone interchange model is not fully implemented.",
+        "files": [
+          "crates/mailweft-core/src/zones.rs",
+          "contracts/v1/body-evidence.schema.json"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T05b.02",
       "track": "05b_email-structure",
       "title": "Implement deterministic body zone baseline on decoded MIME parts",
-      "status": "not_started",
+      "status": "in_progress",
       "depends_on": [
         "T05b.03"
       ],
       "allowed_paths": [
+        "crates/mailweft-core/src/zones.rs",
+        "crates/mailweft-core/tests/zoning_boundaries.rs",
         "crates/mailweft-semantics/src/zones.rs"
       ],
-      "action": "Write a failing deterministic synthetic fixture, implement only the named function, and log exact test evidence; no real email content.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Return source-anchored authored, greeting, signoff, quoted, forwarded, signature, disclaimer, inline-header and unknown zones with full ordered coverage and no silent drop. Labels must include machine-generated/unknown and support a separate coarse multi-label genre summary without claiming an observed business event.",
       "evidence_path": "conductor/tracks/05b_email-structure/evidence.md",
-      "tests": "Run targeted cargo tests/fmt where workspace exists; otherwise mark BLOCKED and run scripts/validate_scaffold.py only for documentation",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T05b.02: <concise result>",
       "requirements": [
         "R27",
@@ -1185,23 +1674,42 @@
         "R29",
         "R31"
       ],
-      "lane": "enrichment"
+      "lane": "enrichment",
+      "implementation": {
+        "summary": "Non-destructive deterministic quote/forward/signature/disclaimer baseline and diagnostics exist.",
+        "remaining": "Nested attribution, multilingual coverage and independent classifier evaluation remain.",
+        "files": [
+          "crates/mailweft-core/src/zones.rs",
+          "crates/mailweft-core/tests/zoning_boundaries.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T05b.03",
       "track": "05b_email-structure",
       "title": "Preserve span/offset provenance through decoding and normalization",
-      "status": "not_started",
+      "status": "in_progress",
       "depends_on": [
         "T05b.01"
       ],
       "allowed_paths": [
+        "crates/mailweft-core/src/transfer_map.rs",
+        "crates/mailweft-core/tests/transfer_provenance.rs",
         "crates/mailweft-semantics/src/offsets.rs"
       ],
-      "action": "Write a failing deterministic synthetic fixture, implement only the named function, and log exact test evidence; no real email content.",
+      "action": "Resume from the recorded implementation; implement only remaining acceptance, with a failing regression first.",
       "acceptance": "Original MIME part bytes and normalized Unicode body segments can be linked with verified part hash; malformed UTF-8 and HTML alternatives tested.",
       "evidence_path": "conductor/tracks/05b_email-structure/evidence.md",
-      "tests": "Run targeted cargo tests/fmt where workspace exists; otherwise mark BLOCKED and run scripts/validate_scaffold.py only for documentation",
+      "tests": "cargo test --locked --workspace --all-targets --no-fail-fast; cargo fmt --all -- --check; python3 scripts/conductor_doctor.py --check",
       "commit": "T05b.03: <concise result>",
       "requirements": [
         "R27",
@@ -1209,7 +1717,24 @@
         "R29",
         "R31"
       ],
-      "lane": "enrichment"
+      "lane": "enrichment",
+      "implementation": {
+        "summary": "Base64/QP transfer-unit maps are admitted only after parser-byte agreement; zone offsets remain conservative.",
+        "remaining": "Charset transformation maps, HTML mappings and wider encoding fuzz qualification remain open.",
+        "files": [
+          "crates/mailweft-core/src/transfer_map.rs",
+          "crates/mailweft-core/tests/transfer_provenance.rs"
+        ],
+        "commands": [
+          "cargo test --locked --workspace --all-targets --no-fail-fast",
+          "cargo fmt --all -- --check",
+          "python3 scripts/conductor_doctor.py --check"
+        ],
+        "evidence": [
+          "https://github.com/edithatogo/mailweft/actions/runs/42590576579",
+          "docs/VERIFICATION-0.7.md (final exact-head CI is the acceptance gate)"
+        ]
+      }
     },
     {
       "id": "T05b.04",
@@ -3079,8 +3604,308 @@
           "A simulated unavailable graph/model leaves default converter output byte-identical except declared volatile receipt fields."
         ]
       ]
+    },
+    {
+      "id": "T00a.01",
+      "track": "00_repository_metadata",
+      "title": "Add a scoped pull request template and maintenance evidence",
+      "status": "blocked",
+      "depends_on": [],
+      "allowed_paths": [
+        ".github/pull_request_template.md",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/task-manifest.json",
+        "conductor/tracks.md",
+        "conductor/tracks/00_foundation/metadata.json",
+        "conductor/tracks/00_repository_metadata/evidence.md",
+        "conductor/tracks/00_repository_metadata/index.md",
+        "conductor/tracks/00_repository_metadata/metadata.json",
+        "conductor/tracks/00_repository_metadata/plan.md",
+        "conductor/tracks/00_repository_metadata/spec.md",
+        "conductor/tracks/00_repository_metadata/validation.json",
+        "conductor/tracks/01_ingestion/metadata.json",
+        "conductor/tracks/02_identity/metadata.json",
+        "conductor/tracks/03_ocel/metadata.json",
+        "conductor/tracks/04_data-validation/metadata.json",
+        "conductor/tracks/05_attachments/metadata.json",
+        "conductor/tracks/05b_email-structure/metadata.json",
+        "conductor/tracks/06_semantics/metadata.json",
+        "conductor/tracks/07_research/metadata.json",
+        "conductor/tracks/08_release/metadata.json",
+        "conductor/tracks/09_patterns/metadata.json",
+        "conductor/tracks/10_evidence-incremental/metadata.json",
+        "conductor/tracks/11_frontier-validation/metadata.json",
+        "conductor/tracks/12_ecosystem-reuse/metadata.json",
+        "conductor/tracks/13_graphrag/metadata.json",
+        "docs/EXECUTION-ORDER.md"
+      ],
+      "action": "Prepare the repository-local template and dedicated maintenance records; preserve every existing product task and report unavailable checks explicitly.",
+      "acceptance": "Template and Conductor/document integrity verified; existing README/workflow Rust, actual-output schema and exact-head CI gates remain required before acceptance. Leave this task uncompleted while any required gate is unavailable or unverified.",
+      "evidence_path": "conductor/tracks/00_repository_metadata/evidence.md",
+      "tests": "python3 scripts/validate_scaffold.py; python3 scripts/conductor_doctor.py --check; python3 -m unittest discover -s scripts -p 'test_conductor_*.py'; git diff --cached --check",
+      "commit": "T00a.01: add pull request template and scoped maintenance records",
+      "requirements": [
+        "R10",
+        "R15"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "The scoped template and maintenance records are prepared. Documentation, canonical task context, eight focused Conductor regression tests and all 45 Python planning tests passed locally in the available Python environment.",
+        "remaining": "Task acceptance is blocked: Rust 1.99.1 cargo/rustc/rustup are unavailable locally and the first-party bootstrap download timed out. Locked Rust tests, Rust4PM import, formatting, all-feature Clippy, building the CLI, actual-output runtime/selection schema checks and exact-head hosted CI remain required and unverified. All 45 Python planning tests passed in the available Python 3.12.14 environment; the exact requirements-planning.txt environment was not installed or qualified.",
+        "files": [
+          ".github/pull_request_template.md",
+          "conductor/tracks/00_repository_metadata/spec.md",
+          "conductor/tracks/00_repository_metadata/validation.json"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p 'test_conductor_*.py'",
+          "python3 -m unittest discover -s scripts -p 'test_*.py'"
+        ],
+        "evidence": [
+          "conductor/tracks/00_repository_metadata/validation.json"
+        ]
+      }
+    },
+    {
+      "id": "T00b.01",
+      "track": "00_dependency_maintenance",
+      "title": "Continue canonical Renovate onboarding with bounded maintenance evidence",
+      "status": "completed",
+      "depends_on": [],
+      "allowed_paths": [
+        "renovate.json",
+        "conductor/task-manifest.json",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/tracks.md",
+        "docs/EXECUTION-ORDER.md",
+        "conductor/tracks/00_dependency_maintenance/spec.md",
+        "conductor/tracks/00_dependency_maintenance/plan.md",
+        "conductor/tracks/00_dependency_maintenance/index.md",
+        "conductor/tracks/00_dependency_maintenance/metadata.json",
+        "conductor/tracks/00_dependency_maintenance/evidence.md",
+        "conductor/tracks/00_dependency_maintenance/validation.json",
+        "conductor/tracks/13_graphrag/metadata.json",
+        "conductor/tracks/12_ecosystem-reuse/metadata.json",
+        "conductor/tracks/11_frontier-validation/metadata.json",
+        "conductor/tracks/10_evidence-incremental/metadata.json",
+        "conductor/tracks/09_patterns/metadata.json",
+        "conductor/tracks/08_release/metadata.json",
+        "conductor/tracks/07_research/metadata.json",
+        "conductor/tracks/06_semantics/metadata.json",
+        "conductor/tracks/05b_email-structure/metadata.json",
+        "conductor/tracks/05_attachments/metadata.json",
+        "conductor/tracks/04_data-validation/metadata.json",
+        "conductor/tracks/03_ocel/metadata.json",
+        "conductor/tracks/02_identity/metadata.json",
+        "conductor/tracks/01_ingestion/metadata.json",
+        "conductor/tracks/00_repository_metadata/metadata.json",
+        "conductor/tracks/00_foundation/metadata.json",
+        "scripts/test_conductor_protocol.py"
+      ],
+      "action": "Continue bounded maintenance after received onboarding PR1, preserve published history and all existing product tasks, qualify canonical configuration and appropriate manager coverage, and retain Dependabot until its separate replacement is proved.",
+      "acceptance": "Source/configuration, planning checks and every applicable exact-head native gate pass before configuration admission. After admission, observe a successful first hosted Renovate run and appropriate extraction. No dependency update, manager completeness, Dependabot retirement, release or scientific acceptance is inferred.",
+      "evidence_path": "conductor/tracks/00_dependency_maintenance/evidence.md",
+      "tests": "python3 scripts/conductor_doctor.py --check; python3 scripts/validate_scaffold.py; python3 -m unittest discover -s scripts -p test_*.py; python3 scripts/validate_contract_examples.py; renovate-config-validator --strict renovate.json; git diff --check",
+      "commit": "T00b.01: continue bounded Renovate onboarding",
+      "requirements": [
+        "R10",
+        "R12",
+        "R15",
+        "R47"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "Canonical configuration was admitted through PR1 at cc1ed954ea688a63cb564a37bdba8b12602ff414, then the hook manager through PR34 at 51aeae3a6d4dd4aed0c812c25bd99de4f034dc57. Each exact candidate passed all three applicable planning/privacy checks and its receiving tree matched. Dashboard33 at 2026-12-17T02:43:54Z observes all supported version-addressable declarations, including both unchanged hooks, in 35 declarations across 11 files and six managers; no warning section appears. The current automatic Action references were separately qualified by T00b.02. Configuration admission and appropriate first-run coverage are now evidenced.",
+        "remaining": "No remaining T00b.01 configuration-admission acceptance. Dependabot retirement is separately assigned to T00b.03. No actual hook upgrade, all-tool coverage, application/model completion or release acceptance is inferred; the independent dependency-security and quick-xml release holds remain open.",
+        "files": [
+          "renovate.json",
+          "conductor/tracks/00_dependency_maintenance/spec.md",
+          "conductor/tracks/00_dependency_maintenance/validation.json",
+          "scripts/test_conductor_protocol.py"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p test_*.py",
+          "python3 scripts/validate_contract_examples.py",
+          "renovate-config-validator --strict renovate.json",
+          "git diff --check"
+        ],
+        "evidence": [
+          "conductor/tracks/00_dependency_maintenance/validation.json",
+          "https://github.com/edithatogo/mailweft/actions/runs/49379608263/job/151974353987",
+          "https://github.com/edithatogo/mailweft/actions/runs/49946209706/job/153946461839",
+          "https://github.com/edithatogo/mailweft/actions/runs/49946209705/job/153946461784",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/bf8b44c0847fa103010daa72654b691537ebd19f",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/41fb6a80bb47e725f3fd140f6996fdc8ac2e4197",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/7dd9d176f97d298264fd819093e32db426f398a3",
+          "https://github.com/edithatogo/mailweft/issues/33"
+        ]
+      }
+    },
+    {
+      "id": "T00b.02",
+      "track": "00_dependency_maintenance",
+      "title": "Qualify existing Action updates and complete version-hint extraction",
+      "status": "completed",
+      "depends_on": [],
+      "allowed_paths": [
+        ".github/workflows/planning-checks.yml",
+        ".github/workflows/platform-matrix.yml",
+        ".github/workflows/privacy-secrets.yml",
+        ".github/workflows/release-security.yml",
+        ".github/workflows/rust-core.yml",
+        "conductor/task-manifest.json",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/tracks.md",
+        "docs/EXECUTION-ORDER.md",
+        "conductor/tracks/00_dependency_maintenance/spec.md",
+        "conductor/tracks/00_dependency_maintenance/plan.md",
+        "conductor/tracks/00_dependency_maintenance/index.md",
+        "conductor/tracks/00_dependency_maintenance/metadata.json",
+        "conductor/tracks/00_dependency_maintenance/evidence.md",
+        "conductor/tracks/00_dependency_maintenance/validation.json",
+        "conductor/tracks/13_graphrag/metadata.json",
+        "conductor/tracks/12_ecosystem-reuse/metadata.json",
+        "conductor/tracks/11_frontier-validation/metadata.json",
+        "conductor/tracks/10_evidence-incremental/metadata.json",
+        "conductor/tracks/09_patterns/metadata.json",
+        "conductor/tracks/08_release/metadata.json",
+        "conductor/tracks/07_research/metadata.json",
+        "conductor/tracks/06_semantics/metadata.json",
+        "conductor/tracks/05b_email-structure/metadata.json",
+        "conductor/tracks/05_attachments/metadata.json",
+        "conductor/tracks/04_data-validation/metadata.json",
+        "conductor/tracks/03_ocel/metadata.json",
+        "conductor/tracks/02_identity/metadata.json",
+        "conductor/tracks/01_ingestion/metadata.json",
+        "conductor/tracks/00_repository_metadata/metadata.json",
+        "conductor/tracks/00_foundation/metadata.json"
+      ],
+      "action": "Continue existing Dependabot PR30 through a normal receiving package that preserves PR31 and received main; add verified version hints and retain original tasks, scientific/runtime contracts, privacy ownership and all native gates.",
+      "acceptance": "The exact combined candidate passes applicable planning, privacy, locked Rust core and all three platform jobs. Verify receiving action pins and history before disposing either original proposal. Observe complete automatic Action extraction before a separate Dependabot retirement; no runtime release or programme completion is inferred.",
+      "evidence_path": "conductor/tracks/00_dependency_maintenance/evidence.md",
+      "tests": "python3 scripts/conductor_doctor.py --check; python3 scripts/validate_scaffold.py; python3 -m unittest discover -s scripts -p test_*.py; python3 scripts/validate_contract_examples.py; renovate-config-validator --strict renovate.json; git diff --check; exact-head native planning/privacy/core/portability checks",
+      "commit": "T00b.02: qualify existing Action updates and extraction",
+      "requirements": [
+        "R10",
+        "R12",
+        "R15",
+        "R47"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "The combined existing Action proposals were received through PR30 at 44cff271e4c86e5862c16aa62f07148a148f8da0 after all seven exact-head planning/privacy/core/three-platform checks passed on a74f36ba754924542284013e09ce225d12c9e60c. Receiving tree df9e15e21010186a0552a4fb8b536e0e61a17026 is identical to the tested candidate. Normal merge history preserves both original heads; GitHub individually marked PR31 received through f4edc4f4b9e770b57ad13048a0b6eee646b5e4f5 at 2026-12-17T02:42:02Z. Dashboard33 at 02:43:54Z detects all ten ordinary Action occurrences at the received pins. The central privacy action remains under its explicit behavioral/hash/canary consumer-pin policy.",
+        "remaining": "No remaining T00b.02 Action-update, receiving-history or supported Action-extraction acceptance. No open Dependabot proposal remains. T00b.03 separately owns updater retirement. Existing release-security, scientific/runtime acceptance and unsupported matrix/shell-tool maintenance limitations remain unchanged; the seven native successes are dated to the received Action candidate.",
+        "files": [
+          "conductor/tracks/00_dependency_maintenance/spec.md",
+          "conductor/tracks/00_dependency_maintenance/validation.json"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p test_*.py",
+          "python3 scripts/validate_contract_examples.py",
+          "renovate-config-validator --strict renovate.json",
+          "git diff --check"
+        ],
+        "evidence": [
+          "conductor/tracks/00_dependency_maintenance/validation.json",
+          "https://github.com/edithatogo/mailweft/pull/30",
+          "https://github.com/edithatogo/mailweft/pull/31",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/41fb6a80bb47e725f3fd140f6996fdc8ac2e4197",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/10da1c193bb9164f8635fab9a0c42f65befbb7ef",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/7dd9d176f97d298264fd819093e32db426f398a3",
+          "https://github.com/edithatogo/mailweft/issues/33"
+        ]
+      }
+    },
+    {
+      "id": "T00b.03",
+      "track": "00_dependency_maintenance",
+      "title": "Retire the old Actions updater after received coverage and individual dispositions",
+      "status": "in_progress",
+      "depends_on": [
+        "T00b.01",
+        "T00b.02"
+      ],
+      "allowed_paths": [
+        ".github/dependabot.yml",
+        "conductor/task-manifest.json",
+        "conductor/index.md",
+        "conductor/setup_state.json",
+        "conductor/tracks.md",
+        "docs/EXECUTION-ORDER.md",
+        "conductor/tracks/00_dependency_maintenance/spec.md",
+        "conductor/tracks/00_dependency_maintenance/plan.md",
+        "conductor/tracks/00_dependency_maintenance/index.md",
+        "conductor/tracks/00_dependency_maintenance/metadata.json",
+        "conductor/tracks/00_dependency_maintenance/evidence.md",
+        "conductor/tracks/00_dependency_maintenance/validation.json",
+        "conductor/tracks/13_graphrag/metadata.json",
+        "conductor/tracks/12_ecosystem-reuse/metadata.json",
+        "conductor/tracks/11_frontier-validation/metadata.json",
+        "conductor/tracks/10_evidence-incremental/metadata.json",
+        "conductor/tracks/09_patterns/metadata.json",
+        "conductor/tracks/08_release/metadata.json",
+        "conductor/tracks/07_research/metadata.json",
+        "conductor/tracks/06_semantics/metadata.json",
+        "conductor/tracks/05b_email-structure/metadata.json",
+        "conductor/tracks/05_attachments/metadata.json",
+        "conductor/tracks/04_data-validation/metadata.json",
+        "conductor/tracks/03_ocel/metadata.json",
+        "conductor/tracks/02_identity/metadata.json",
+        "conductor/tracks/01_ingestion/metadata.json",
+        "conductor/tracks/00_repository_metadata/metadata.json",
+        "conductor/tracks/00_foundation/metadata.json"
+      ],
+      "action": "Remove only the six-line Actions-only Dependabot configuration after the received prerequisites and actual hosted coverage are evidenced. Reconcile this maintenance track with the native renderer, preserving all 117 original product task objects, source inputs, dependency pins, workflow gates and release boundaries.",
+      "acceptance": "Successful first hosted Renovate processing, appropriate supported manager coverage and individual disposition of PR30/31 are evidenced before removal. The exact retirement candidate passes its local planning/configuration/contract checks and every applicable fresh native planning/privacy gate. Verify the normal receiving tree, retained configuration and absent Dependabot file before claiming retirement; no all-tool, application, scientific or release acceptance is inferred.",
+      "evidence_path": "conductor/tracks/00_dependency_maintenance/evidence.md",
+      "tests": "python3 scripts/conductor_doctor.py --check; python3 scripts/validate_scaffold.py; python3 -m unittest discover -s scripts -p test_*.py; python3 scripts/validate_contract_examples.py; renovate-config-validator --strict renovate.json; git diff --check; exact-head native planning/privacy checks and receiving readback",
+      "commit": "T00b.03: retire the qualified Actions updater",
+      "requirements": [
+        "R10",
+        "R12",
+        "R15",
+        "R47"
+      ],
+      "lane": "core",
+      "implementation": {
+        "summary": "The received configuration and Action prerequisites are complete and the post-receiving dashboard matches 35 supported declarations across 11 files and six managers, with no warning section or open Dependabot PR. This candidate removes only the old Actions updater and records its evidence. All 117 original product task objects and all application, dependency, hook, submodule, workflow and security inputs are preserved.",
+        "remaining": "Qualify this retirement candidate through the recorded local checks and fresh applicable native planning/privacy gates, then verify its normal receiving identity and absent Dependabot file. Keep T00b.03 in progress until those receipts exist. The central privacy-pin exception, matrix/floating-runner and shell-tool limits, and independent blocked release-security boundary remain explicit.",
+        "files": [
+          "conductor/tracks/00_dependency_maintenance/spec.md",
+          "conductor/tracks/00_dependency_maintenance/validation.json"
+        ],
+        "commands": [
+          "python3 scripts/conductor_doctor.py --sync",
+          "python3 scripts/conductor_doctor.py --check",
+          "python3 scripts/validate_scaffold.py",
+          "python3 -m unittest discover -s scripts -p test_*.py",
+          "python3 scripts/validate_contract_examples.py",
+          "renovate-config-validator --strict renovate.json",
+          "git diff --check"
+        ],
+        "evidence": [
+          "conductor/tracks/00_dependency_maintenance/validation.json",
+          "https://api.github.com/repos/edithatogo/repository-standards/git/blobs/7dd9d176f97d298264fd819093e32db426f398a3",
+          "https://github.com/edithatogo/mailweft/issues/33",
+          "https://github.com/edithatogo/mailweft/pull/30",
+          "https://github.com/edithatogo/mailweft/pull/31"
+        ]
+      }
     }
   ],
   "product": "mailweft",
-  "scope_contract": "conductor/scope-contract.json"
+  "scope_contract": "conductor/scope-contract.json",
+  "reconciled_at": "2026-12-17T02:56:35Z"
 }

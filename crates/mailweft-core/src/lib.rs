@@ -1,135 +1,313 @@
-//! Local-only raw email to evidence-linked OCEL 2.0.
-//! No content, model, graph, network or FOI application is required.
-mod identity;
-mod parser;
-mod pipeline;
-mod projection;
-use chrono::{DateTime, FixedOffset};
-pub use pipeline::convert;
-pub use process_mining::core::event_data::object_centric::OCEL;
+//! Mailweft: an offline, corpus-independent EML-to-OCEL 2.0 converter.
+//! Stage 1 records archive observation, not proof of sending, delivery or business action.
+mod attachments;
+mod batch;
+pub mod corpus;
+mod header_claims;
+pub mod ocel_capabilities;
+pub mod ocel_validate;
+pub mod source;
+pub mod transfer_map;
+mod zones;
+pub use batch::{SourceInput, convert_batch};
+pub use zones::{
+    BodyEvidence, OffsetQuality, OriginScope, SkipReason, SkippedPart, SourceZone,
+    TextPartEvidence, ZoneKind, inspect_body_zones,
+};
+
+use chrono::{DateTime, Utc};
+use mail_parser::{AddressList, MessageParser};
 use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(rename_all = "snake_case")]
-pub enum EventView {
-    Observed,
-    HeaderAsserted,
-    Both,
+const MAX_EML_BYTES: usize = 16 * 1024 * 1024;
+
+#[derive(Debug, thiserror::Error)]
+pub enum Error {
+    #[error("source is empty, exceeds 16 MiB, or lacks recognizable RFC 5322 headers")]
+    InvalidSource,
+    #[error("source identifier must be non-empty")]
+    InvalidSourceId,
+    #[error("cannot convert an empty input batch")]
+    EmptyBatch,
+    #[error("conflicting data mapped to the same deterministic identifier")]
+    IdentityCollision,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Permission {
-    Synthetic,
-    AuthorisedLocal,
-    Unknown,
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct AttributeType {
+    pub name: String,
+    #[serde(rename = "type")]
+    pub value_type: String,
 }
 
-/// Caller-supplied bytes and provenance. Never Debug or Serialize raw content.
-pub struct RawEmail {
-    pub bytes: Vec<u8>,
-    pub source_ref: String,
-    pub observed_at: DateTime<FixedOffset>,
-    pub permission: Permission,
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct OcelType {
+    pub name: String,
+    pub attributes: Vec<AttributeType>,
 }
 
-/// IDs are HMAC-scoped pseudonyms, not anonymous records. Keep the key private.
-pub struct Config {
-    pub scope: String,
-    key: [u8; 32],
-    pub view: EventView,
-    pub max_message_bytes: usize,
-    pub max_total_bytes: usize,
-    pub max_messages: usize,
-    pub max_parts: usize,
-    pub max_depth: usize,
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Attribute {
+    pub name: String,
+    pub value: String,
 }
-impl Config {
-    pub fn new(scope: String, key: [u8; 32], view: EventView) -> Self {
-        Self {
-            scope,
-            key,
-            view,
-            max_message_bytes: 8 * 1024 * 1024,
-            max_total_bytes: 64 * 1024 * 1024,
-            max_messages: 1024,
-            max_parts: 1024,
-            max_depth: 16,
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ObjectAttribute {
+    pub name: String,
+    pub time: DateTime<Utc>,
+    pub value: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Relationship {
+    #[serde(rename = "objectId")]
+    pub object_id: String,
+    pub qualifier: String,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Object {
+    pub id: String,
+    #[serde(rename = "type")]
+    pub object_type: String,
+    pub attributes: Vec<ObjectAttribute>,
+    pub relationships: Vec<Relationship>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Event {
+    pub id: String,
+    #[serde(rename = "type")]
+    pub event_type: String,
+    pub time: DateTime<Utc>,
+    pub attributes: Vec<Attribute>,
+    pub relationships: Vec<Relationship>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Ocel {
+    #[serde(rename = "objectTypes")]
+    pub object_types: Vec<OcelType>,
+    #[serde(rename = "eventTypes")]
+    pub event_types: Vec<OcelType>,
+    pub objects: Vec<Object>,
+    pub events: Vec<Event>,
+}
+
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Conversion {
+    pub schema_version: &'static str,
+    pub source_sha256: String,
+    pub message_candidate_id: String,
+    pub source_copy_id: String,
+    pub log: Ocel,
+}
+
+pub(crate) fn digest(bytes: &[u8]) -> String {
+    use std::fmt::Write as _;
+    let mut hex = String::with_capacity(64);
+    for byte in Sha256::digest(bytes) {
+        let _ = write!(hex, "{byte:02x}");
+    }
+    hex
+}
+
+pub(crate) fn identity(namespace: &str, value: &str) -> String {
+    digest(format!("mailweft/v1/{namespace}\0{value}").as_bytes())
+}
+
+fn push_address_links(
+    relationships: &mut Vec<Relationship>,
+    objects: &mut BTreeMap<String, Object>,
+    role: &str,
+    addresses: Option<AddressList<'_>>,
+) {
+    if let Some(addresses) = addresses {
+        for mailbox in addresses.mailboxes() {
+            // An address is evidence of a mailbox identifier, not proof of a person.
+            if let Some(address) = mailbox.address().filter(|value| !value.trim().is_empty()) {
+                let normalized = address.trim().to_ascii_lowercase();
+                let object_id = format!("address_{}", identity("address", &normalized));
+                objects.entry(object_id.clone()).or_insert_with(|| Object {
+                    id: object_id.clone(),
+                    object_type: "email_address".to_string(),
+                    attributes: Vec::new(),
+                    relationships: Vec::new(),
+                });
+                let relation = Relationship {
+                    object_id,
+                    qualifier: role.to_string(),
+                };
+                if !relationships.contains(&relation) {
+                    relationships.push(relation);
+                }
+            }
         }
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-pub struct Party {
-    pub party_id: String,
-    pub role: String,
-    pub identity_state: String,
-}
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-pub struct Attachment {
-    pub part_id: String,
-    pub mime_type: String,
-    pub size_bytes: u64,
-    pub filename_hash: Option<String>,
-    pub content_sha256: Option<String>,
-}
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-pub struct ThreadEvidence {
-    pub related_message_id: String,
-    pub basis: String,
-    pub relationship_state: String,
-}
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-pub struct ObservedMessage {
-    pub schema_version: String,
-    pub source_copy_id: String,
-    pub message_candidate_id: String,
-    pub source_sha256: String,
-    pub source_kind: String,
-    pub observed_at: DateTime<FixedOffset>,
-    pub header_date: Option<DateTime<FixedOffset>>,
-    pub source_received_at: Option<DateTime<FixedOffset>>,
-    pub header_message_id_hash: Option<String>,
-    pub source_ref: Option<String>,
-    pub observation_state: String,
-    pub addresses: Vec<Party>,
-    pub attachments: Vec<Attachment>,
-    pub thread_evidence: Vec<ThreadEvidence>,
-    pub parse_warnings: Vec<String>,
-}
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-#[serde(deny_unknown_fields)]
-pub struct Receipt {
-    pub schema_version: String,
-    pub run_id: String,
-    pub source_id: String,
-    pub source_version: String,
-    pub source_rights_status: String,
-    pub input_count: usize,
-    pub parsed_count: usize,
-    pub rejected_count: usize,
-    pub duplicate_copy_count: usize,
-    pub output_count: usize,
-    pub completeness: String,
-    pub config_sha256: String,
-    pub producer_version: String,
-    pub result_hash: String,
-    pub notes: Vec<String>,
-}
-#[derive(Debug, Serialize)]
-pub struct Conversion {
-    pub ocel: OCEL,
-    pub messages: Vec<ObservedMessage>,
-    pub receipt: Receipt,
-}
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Error(pub &'static str);
-impl std::fmt::Display for Error {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.0)
+/// Convert a raw email source copy into a standards-shaped OCEL 2.0 JSON model.
+///
+/// The required `observed_at` comes from an actual supplied acquisition timestamp;
+/// Date headers are *not* treated as independent proof of sending/delivery.
+/// Distinct source IDs preserve distinct mailbox copies of otherwise identical bytes.
+pub fn convert_eml(
+    raw: &[u8],
+    source_id: &str,
+    observed_at: DateTime<Utc>,
+) -> Result<Conversion, Error> {
+    if raw.is_empty() || raw.len() > MAX_EML_BYTES {
+        return Err(Error::InvalidSource);
     }
+    if source_id.trim().is_empty() {
+        return Err(Error::InvalidSourceId);
+    }
+    let parsed = MessageParser::new()
+        .parse(raw)
+        .ok_or(Error::InvalidSource)?;
+    if parsed.from().is_none()
+        && parsed.to().is_none()
+        && parsed.sender().is_none()
+        && parsed.subject().is_none()
+        && parsed.message_id().is_none()
+    {
+        return Err(Error::InvalidSource);
+    }
+    let source_sha256 = digest(raw);
+    let message_candidate_id = format!("msg_{}", identity("message-bytes", &source_sha256));
+    let source_copy_id = format!(
+        "copy_{}",
+        identity("source-copy", &format!("{source_id}\0{source_sha256}"))
+    );
+
+    let mut objects = BTreeMap::new();
+    objects.insert(
+        message_candidate_id.clone(),
+        Object {
+            id: message_candidate_id.clone(),
+            object_type: "email_message".into(),
+            attributes: Vec::new(),
+            relationships: vec![Relationship {
+                object_id: source_copy_id.clone(),
+                qualifier: "observed_as_copy".into(),
+            }],
+        },
+    );
+    objects.insert(
+        source_copy_id.clone(),
+        Object {
+            id: source_copy_id.clone(),
+            object_type: "source_copy".into(),
+            attributes: Vec::new(),
+            relationships: Vec::new(),
+        },
+    );
+    let mut relationships = vec![
+        Relationship {
+            object_id: message_candidate_id.clone(),
+            qualifier: "message".into(),
+        },
+        Relationship {
+            object_id: source_copy_id.clone(),
+            qualifier: "source_copy".into(),
+        },
+    ];
+    for (role, addresses) in [
+        ("from", parsed.from()),
+        ("sender", parsed.sender()),
+        ("to", parsed.to()),
+        ("cc", parsed.cc()),
+        ("bcc", parsed.bcc()),
+        ("reply_to", parsed.reply_to()),
+    ] {
+        push_address_links(&mut relationships, &mut objects, role, addresses);
+    }
+    let mut event_attributes = vec![Attribute {
+        name: "source_sha256".into(),
+        value: source_sha256.clone(),
+    }];
+    header_claims::add_claims(
+        &parsed,
+        &mut event_attributes,
+        &mut relationships,
+        &mut objects,
+    );
+    let attachment_count = attachments::add_attachment_metadata(
+        &parsed,
+        &message_candidate_id,
+        observed_at,
+        &mut relationships,
+        &mut objects,
+    );
+    event_attributes.push(Attribute {
+        name: "attachment_count".into(),
+        value: attachment_count.to_string(),
+    });
+    event_attributes.sort_by(|a, b| (&a.name, &a.value).cmp(&(&b.name, &b.value)));
+    relationships.sort_by(|a, b| (&a.qualifier, &a.object_id).cmp(&(&b.qualifier, &b.object_id)));
+    let event_id = format!(
+        "event_{}",
+        identity(
+            "source-observation",
+            &format!("{source_copy_id}\\0{}", observed_at.to_rfc3339())
+        )
+    );
+
+    Ok(Conversion {
+        schema_version: "1.3.0",
+        source_sha256: source_sha256.clone(),
+        message_candidate_id,
+        source_copy_id,
+        log: Ocel {
+            object_types: [
+                "claimed_message_identifier",
+                "email_address",
+                "email_message",
+                "mime_attachment",
+                "source_copy",
+            ]
+            .iter()
+            .map(|name| OcelType {
+                name: (*name).into(),
+                attributes: if *name == "mime_attachment" {
+                    [
+                        "declared_media_type",
+                        "filename_sha256",
+                        "decoded_byte_length",
+                    ]
+                    .into_iter()
+                    .map(|field| AttributeType {
+                        name: field.into(),
+                        value_type: "string".into(),
+                    })
+                    .collect()
+                } else {
+                    Vec::new()
+                },
+            })
+            .collect(),
+            event_types: vec![OcelType {
+                name: "source_copy_observed".into(),
+                attributes: {
+                    let mut types = header_claims::attribute_types();
+                    types.push(AttributeType {
+                        name: "attachment_count".into(),
+                        value_type: "string".into(),
+                    });
+                    types
+                },
+            }],
+            objects: objects.into_values().collect(),
+            events: vec![Event {
+                id: event_id,
+                event_type: "source_copy_observed".into(),
+                time: observed_at,
+                attributes: event_attributes,
+                relationships,
+            }],
+        },
+    })
 }
-impl std::error::Error for Error {}

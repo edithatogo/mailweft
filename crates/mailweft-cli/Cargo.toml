@@ -1,25 +1,21 @@
 [package]
 name = "mailweft-cli"
-version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
-repository.workspace = true
-description = "Local-only Mailweft converter CLI"
-publish = false
+version = "0.7.0"
+edition = "2024"
+rust-version = "1.98"
+license = "Apache-2.0"
+description = "Offline EML to OCEL 2.0 JSON command-line interface"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+mailweft-core = { path = "../mailweft-core" }
+chrono = "0.4"
+serde_json = "1"
+clap = { version = "=4.6.10", default-features = false, features = ["derive", "std", "help", "usage", "error-context"] }
 
 [[bin]]
 name = "mailweft"
 path = "src/main.rs"
 
-[dependencies]
-mailweft-core = { version = "=0.1.0-alpha.1", path = "../mailweft-core" }
-chrono.workspace = true
-serde_json.workspace = true
-clap.workspace = true
-
 [dev-dependencies]
-tempfile.workspace = true
-
-[lints]
-workspace = true
+tempfile = "3"

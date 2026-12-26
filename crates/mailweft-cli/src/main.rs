@@ -1,179 +1,194 @@
-//! Local-only CLI. Source bodies, paths and keys are never diagnostics.
-use clap::{Args, Parser, Subcommand, ValueEnum};
-use mailweft_core::{Config, Error, EventView, Permission, RawEmail, convert};
+//! Offline CLI. Source capture and archival preservation remain external responsibilities.
+mod reconcile;
+
+use chrono::{DateTime, Utc};
+use clap::{Parser, Subcommand, error::ErrorKind};
+use mailweft_core::source::{
+    MAX_ENVELOPE_BYTES, MAX_SOURCE_BYTES, convert_with_envelope, parse_envelope_json,
+    read_bounded_file,
+};
+use mailweft_core::{SourceInput, convert_batch, convert_eml, inspect_body_zones};
 use std::{
-    fs::{self, File},
-    io::{self, Read, Write},
-    path::{Component, Path, PathBuf},
+    env,
+    io::{self, Write},
+    path::Path,
+    process::ExitCode,
 };
 
 #[derive(Parser)]
 #[command(
     name = "mailweft",
     version,
-    about = "Convert local raw email into evidence-linked OCEL 2.0"
+    about = "Offline, bounded EML-to-OCEL 2.0 evidence conversion"
 )]
 struct Cli {
     #[command(subcommand)]
-    command: Command,
+    command: Option<CliCommand>,
 }
+
 #[derive(Subcommand)]
-enum Command {
-    Convert(ConvertArgs),
-}
-#[derive(Clone, Copy, ValueEnum)]
-enum View {
-    Observed,
-    HeaderAsserted,
-    Both,
-}
-#[derive(Args)]
-struct ConvertArgs {
-    /// Opaque dataset/scope identifier, not a person's name.
-    #[arg(long)]
-    scope: String,
-    /// Explicit source observation timestamp (RFC 3339), not a sent/delivery date.
-    #[arg(long)]
-    observed_at: String,
-    /// Chronology to emit; mixing clocks requires an explicit selection.
-    #[arg(long, value_enum)]
-    view: View,
-    /// Private file containing exactly 32 random bytes. Do not commit it.
-    #[arg(long)]
-    key_file: PathBuf,
-    /// Declare that all supplied messages are fictional test fixtures.
-    #[arg(long, conflicts_with = "authorised_local")]
-    synthetic: bool,
-    /// Declare independently obtained permission for local processing.
-    #[arg(long, conflicts_with = "synthetic")]
-    authorised_local: bool,
-    /// Emit only native OCEL JSON rather than OCEL plus evidence receipt.
-    #[arg(long)]
-    ocel_only: bool,
-    /// Individual regular EML files; directory ingestion is a later increment.
-    #[arg(required = true, num_args = 1..)]
-    inputs: Vec<PathBuf>,
+enum CliCommand {
+    /// Convert an EML and a separately verified source envelope.
+    ConvertEvidence { raw: String, envelope: String },
+    /// Inspect source-mapped email zones without disclosing body text.
+    Inspect { raw: String },
+    /// Convert a bounded batch of EML files into one event log.
+    Batch {
+        observed_at: String,
+        #[arg(required = true, num_args = 1..=1024)]
+        files: Vec<String>,
+    },
+    /// Reconcile a declared local selection against source envelopes.
+    Reconcile {
+        selection: String,
+        #[arg(long)]
+        allow_partial: bool,
+    },
+    // Preserve the original positional mode: <raw.eml> <observed-at> [source-id].
+    #[command(external_subcommand)]
+    Legacy(Vec<String>),
 }
 
-fn read_bounded(path: &Path, max: usize) -> Result<Vec<u8>, Error> {
-    let mut prefix = PathBuf::new();
-    for component in path.components() {
-        if matches!(component, Component::ParentDir) {
-            return Err(Error("PATH_TRAVERSAL"));
-        }
-        prefix.push(component.as_os_str());
-        if matches!(component, Component::Normal(_))
-            && fs::symlink_metadata(&prefix)
-                .map_err(|_| Error("INPUT_UNREADABLE"))?
-                .file_type()
-                .is_symlink()
-        {
-            return Err(Error("SYMLINK_NOT_ALLOWED"));
-        }
-    }
-    let metadata = fs::symlink_metadata(path).map_err(|_| Error("INPUT_UNREADABLE"))?;
-    if !metadata.is_file() {
-        return Err(Error("REGULAR_FILE_REQUIRED"));
-    }
-    if metadata.len() > max as u64 {
-        return Err(Error("INPUT_TOO_LARGE"));
-    }
-    let file = File::open(path).map_err(|_| Error("INPUT_UNREADABLE"))?;
-    if !file
-        .metadata()
-        .map_err(|_| Error("INPUT_UNREADABLE"))?
-        .is_file()
-    {
-        return Err(Error("REGULAR_FILE_REQUIRED"));
-    }
-    let mut bytes = Vec::new();
-    file.take((max as u64).saturating_add(1))
-        .read_to_end(&mut bytes)
-        .map_err(|_| Error("INPUT_UNREADABLE"))?;
-    if bytes.len() > max {
-        return Err(Error("INPUT_TOO_LARGE"));
-    }
-    Ok(bytes)
+fn parse_instant(value: &str) -> Result<DateTime<Utc>, &'static str> {
+    DateTime::parse_from_rfc3339(value)
+        .map(|dt| dt.with_timezone(&Utc))
+        .map_err(|_| "observed-at must be an RFC3339 instant")
 }
 
-fn execute(args: ConvertArgs) -> Result<(), Error> {
-    let permission = match (args.synthetic, args.authorised_local) {
-        (true, false) => Permission::Synthetic,
-        (false, true) => Permission::AuthorisedLocal,
-        _ => return Err(Error("SOURCE_NOT_AUTHORISED")),
-    };
-    let observed_at = chrono::DateTime::parse_from_rfc3339(&args.observed_at)
-        .map_err(|_| Error("INVALID_OBSERVED_AT"))?;
-    let key: [u8; 32] = read_bounded(&args.key_file, 32)?
-        .try_into()
-        .map_err(|_| Error("INVALID_KEY_LENGTH"))?;
-    let view = match args.view {
-        View::Observed => EventView::Observed,
-        View::HeaderAsserted => EventView::HeaderAsserted,
-        View::Both => EventView::Both,
-    };
-    let config = Config::new(args.scope, key, view);
-    if args.inputs.len() > config.max_messages {
-        return Err(Error("TOO_MANY_MESSAGES"));
-    }
-    let mut inputs = Vec::new();
-    let mut total = 0usize;
-    for path in args.inputs {
-        let bytes = read_bounded(&path, config.max_message_bytes)?;
-        total = total
-            .checked_add(bytes.len())
-            .ok_or(Error("BATCH_TOO_LARGE"))?;
-        if total > config.max_total_bytes {
-            return Err(Error("BATCH_TOO_LARGE"));
-        }
-        let canonical = fs::canonicalize(path).map_err(|_| Error("INPUT_UNREADABLE"))?;
-        let source_ref = canonical
-            .to_str()
-            .ok_or(Error("PATH_ENCODING_UNSUPPORTED"))?
-            .to_owned();
-        inputs.push(RawEmail {
-            bytes,
-            source_ref,
-            observed_at,
-            permission,
-        });
-    }
-    let result = convert(&inputs, &config)?;
-    let mut encoded = if args.ocel_only {
-        serde_json::to_vec(&result.ocel)
-    } else {
-        serde_json::to_vec(&result)
-    }
-    .map_err(|_| Error("SERIALIZATION_FAILED"))?;
-    encoded.push(b'\n');
-    io::stdout()
-        .lock()
-        .write_all(&encoded)
-        .map_err(|_| Error("OUTPUT_WRITE_FAILED"))
+fn read_file(path: &str, limit: usize) -> Result<Vec<u8>, &'static str> {
+    read_bounded_file(Path::new(path), limit).map_err(|e| e.code())
 }
 
-fn main() -> std::process::ExitCode {
-    let cli = match Cli::try_parse() {
-        Ok(cli) => cli,
+fn run(command: CliCommand) -> Result<(String, bool), &'static str> {
+    match command {
+        CliCommand::ConvertEvidence { raw, envelope } => {
+            let metadata = read_file(&envelope, MAX_ENVELOPE_BYTES)?;
+            let envelope = parse_envelope_json(&metadata).map_err(|e| e.code())?;
+            let raw = read_file(&raw, MAX_SOURCE_BYTES)?;
+            let result = convert_with_envelope(&raw, &envelope).map_err(|e| e.code())?;
+            let json =
+                serde_json::to_string_pretty(&result).map_err(|_| "OUTPUT_SERIALIZATION_FAILED")?;
+            Ok((json, false))
+        }
+        CliCommand::Inspect { raw } => {
+            let raw = read_file(&raw, MAX_SOURCE_BYTES)?;
+            let evidence = inspect_body_zones(&raw).map_err(|_| "SOURCE_INSPECTION_FAILED")?;
+            let json = serde_json::to_string_pretty(&evidence)
+                .map_err(|_| "OUTPUT_SERIALIZATION_FAILED")?;
+            Ok((json, false))
+        }
+        CliCommand::Batch { observed_at, files } => {
+            if files.is_empty() || files.len() > 1024 {
+                return Err(
+                    "Usage: mailweft batch <observed-at:RFC3339> <file.eml> [file2.eml ...]",
+                );
+            }
+            let at = parse_instant(&observed_at)?;
+            let mut remaining = 256 * 1024 * 1024usize;
+            let mut contents = Vec::with_capacity(files.len());
+            for path in &files {
+                let bytes = read_file(path, MAX_SOURCE_BYTES.min(remaining))?;
+                remaining -= bytes.len();
+                contents.push(bytes);
+            }
+            let inputs: Vec<_> = contents
+                .iter()
+                .zip(&files)
+                .map(|(bytes, source_id)| SourceInput {
+                    raw: bytes,
+                    source_id,
+                    observed_at: at,
+                })
+                .collect();
+            let log = convert_batch(&inputs).map_err(|_| "SOURCE_CONVERSION_FAILED")?;
+            let json =
+                serde_json::to_string_pretty(&log).map_err(|_| "OUTPUT_SERIALIZATION_FAILED")?;
+            Ok((json, false))
+        }
+        CliCommand::Reconcile {
+            selection,
+            allow_partial,
+        } => {
+            // Preserve existing reconciliation contract/exit codes and source gates.
+            let mut args = vec![
+                String::from("mailweft"),
+                String::from("reconcile"),
+                selection,
+            ];
+            if allow_partial {
+                args.push(String::from("--allow-partial"));
+            }
+            reconcile::run(&args)
+        }
+        CliCommand::Legacy(arguments) => {
+            if arguments.len() < 2 || arguments.len() > 3 {
+                return Err("Usage: mailweft <raw.eml> <observed-at:RFC3339> [source-id]");
+            }
+            let at = parse_instant(&arguments[1])?;
+            let raw = read_file(&arguments[0], MAX_SOURCE_BYTES)?;
+            let source_id = arguments.get(2).unwrap_or(&arguments[0]);
+            let conversion =
+                convert_eml(&raw, source_id, at).map_err(|_| "SOURCE_CONVERSION_FAILED")?;
+            let json = serde_json::to_string_pretty(&conversion.log)
+                .map_err(|_| "OUTPUT_SERIALIZATION_FAILED")?;
+            Ok((json, false))
+        }
+    }
+}
+
+fn usage_error(args: &[String]) -> &'static str {
+    match args.get(1).map(String::as_str) {
+        Some("convert-evidence") => {
+            "Usage: mailweft convert-evidence <raw.eml> <source-envelope.json>"
+        }
+        Some("inspect") => "Usage: mailweft inspect <raw.eml>",
+        Some("batch") => "Usage: mailweft batch <observed-at:RFC3339> <file.eml> [file2.eml ...]",
+        Some("reconcile") => "Usage: mailweft reconcile <selection.json> [--allow-partial]",
+        _ => "Usage: mailweft <raw.eml> <observed-at:RFC3339> [source-id]",
+    }
+}
+
+fn main() -> ExitCode {
+    let args = env::args().collect::<Vec<_>>();
+    let command = match Cli::try_parse_from(args.iter().cloned()) {
+        Ok(Cli {
+            command: Some(command),
+        }) => command,
+        Ok(Cli { command: None }) => {
+            eprintln!("error: {}", usage_error(&args));
+            return ExitCode::FAILURE;
+        }
         Err(error) => {
             if matches!(
                 error.kind(),
-                clap::error::ErrorKind::DisplayHelp | clap::error::ErrorKind::DisplayVersion
+                ErrorKind::DisplayHelp | ErrorKind::DisplayVersion
             ) {
-                let _ = error.print();
-                return std::process::ExitCode::SUCCESS;
+                return if error.print().is_ok() {
+                    ExitCode::SUCCESS
+                } else {
+                    ExitCode::FAILURE
+                };
             }
-            eprintln!("ARGUMENT_ERROR: use --help; supplied arguments are not echoed");
-            return std::process::ExitCode::from(2);
+            eprintln!("error: {}", usage_error(&args));
+            return ExitCode::FAILURE;
         }
     };
-    match cli.command {
-        Command::Convert(args) => match execute(args) {
-            Ok(()) => std::process::ExitCode::SUCCESS,
-            Err(error) => {
-                eprintln!("{}", error);
-                std::process::ExitCode::from(2)
+    match run(command) {
+        Ok((json, partial)) => {
+            let mut output = io::stdout().lock();
+            if output
+                .write_all(json.as_bytes())
+                .and_then(|_| output.write_all(b"\n"))
+                .is_err()
+            {
+                eprintln!("error: OUTPUT_WRITE_FAILED");
+                return ExitCode::FAILURE;
             }
-        },
+            ExitCode::from(if partial { 2 } else { 0 })
+        }
+        Err(code) => {
+            eprintln!("error: {code}");
+            ExitCode::FAILURE
+        }
     }
 }
