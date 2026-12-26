@@ -1,4 +1,4 @@
-use mailweft_core::{Config, Error, EventView, Permission, RawEmail, convert};
+use mailweft_evidence_checkpoint::{Config, Error, EventView, Permission, RawEmail, convert};
 use std::collections::BTreeSet;
 
 fn config() -> Config {

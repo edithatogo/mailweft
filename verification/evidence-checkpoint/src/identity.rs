@@ -1,9 +1,9 @@
 use crate::Config;
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use sha2::{Digest, Sha256};
 
 pub(crate) fn sha256(bytes: &[u8]) -> String {
-    format!("{:x}", Sha256::digest(bytes))
+    hex::encode(Sha256::digest(bytes))
 }
 
 impl Config {
@@ -20,6 +20,6 @@ impl Config {
             mac.update(&(field.len() as u64).to_be_bytes());
             mac.update(field);
         }
-        format!("{domain}_{:x}", mac.finalize().into_bytes())
+        format!("{domain}_{}", hex::encode(mac.finalize().into_bytes()))
     }
 }
