@@ -8,7 +8,8 @@ description = "Contract checks for the original evidence bundle and MIME convert
 publish = false
 
 [dependencies]
-jiff = { version = "0.2", features = ["serde"] }
+# process_mining 0.7.1 takes chrono::DateTime<FixedOffset> for OCEL timestamps.
+chrono = { version = "=0.4.46", features = ["serde"] }
 clap = { version = "=4.6.10", default-features = false, features = ["derive", "std", "help", "usage", "error-context"] }
 hex = "0.4.3"
 hmac = "0.13"
