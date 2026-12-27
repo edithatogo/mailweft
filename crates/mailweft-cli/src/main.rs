@@ -50,8 +50,8 @@ enum CliCommand {
 }
 
 fn parse_instant(value: &str) -> Result<Timestamp, &'static str> {
-    DateTime::parse_from_rfc3339(value)
-        .map(|dt| dt.with_timezone(&Utc))
+    value
+        .parse::<Timestamp>()
         .map_err(|_| "observed-at must be an RFC3339 instant")
 }
 

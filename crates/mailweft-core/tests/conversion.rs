@@ -3,7 +3,7 @@ use mailweft_core::convert_eml;
 
 const RAW: &[u8] = b"From: Alice <alice@example.invalid>\r\nTo: Bob <bob@example.invalid>\r\nCc: Claire <claire@example.invalid>\r\nBcc: Hidden <hidden@example.invalid>\r\nMessage-ID: <m1@example.invalid>\r\nSubject: Review\r\n\r\nPlease review.\r\n";
 
-fn observed() -> chrono::Timestamp {
+fn observed() -> Timestamp {
     "2026-11-09T01:02:03Z".parse::<Timestamp>().unwrap()
 }
 
@@ -86,4 +86,32 @@ fn repeated_acquisition_at_new_time_is_a_distinct_observation() {
     .unwrap();
     assert_eq!(first.source_copy_id, later.source_copy_id);
     assert_ne!(first.log.events[0].id, later.log.events[0].id);
+}
+
+#[test]
+fn v1_observation_ids_and_wire_precision_are_stable() {
+    for (time, id) in [
+        (
+            "2026-11-09T01:02:03Z",
+            "event_798a84a9ad27b8afc0de7cc8e69560134741b9da543531a4058190ce0ac9d879",
+        ),
+        (
+            "2026-11-09T01:02:03.100Z",
+            "event_97999ec93f9330a6f27715cee1b0d7d8d287433c172fda246b2eff96c686aa01",
+        ),
+        (
+            "2026-11-09T01:02:03.000100Z",
+            "event_5949577743f4489c5f8cace7e15b88f1e0fe259ec1e6164e9c237c2f98747b81",
+        ),
+        (
+            "2026-11-09T01:02:03.000000100Z",
+            "event_9a990803bf9cb34deeda8ed796fca40a2e89baf6bfdd01c472622761fdc78594",
+        ),
+    ] {
+        let at = time.parse::<Timestamp>().unwrap();
+        let result = convert_eml(RAW, "mailbox/1", at).unwrap();
+        let event = &result.log.events[0];
+        assert_eq!(event.id, id);
+        assert_eq!(serde_json::to_value(event).unwrap()["time"], time);
+    }
 }

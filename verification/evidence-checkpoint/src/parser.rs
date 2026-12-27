@@ -100,7 +100,7 @@ pub(crate) fn parse(input: &RawEmail, c: &Config) -> Result<ObservedMessage, Err
     {
         msg.date()
             .filter(|d| d.is_valid())
-            .and_then(|d| DateTime::parse_from_rfc3339(&d.to_string()).ok())
+            .and_then(|d| DateTime::parse_from_rfc3339(&d.to_rfc3339()).ok())
     } else {
         None
     };

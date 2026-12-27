@@ -39,6 +39,7 @@ pub struct SourceEnvelope {
     pub source_id: String,
     pub source_sha256: String,
     pub byte_length: u64,
+    #[serde(serialize_with = "crate::serialize_timestamp")]
     pub observed_at: Timestamp,
     pub fidelity: SourceFidelity,
     pub coverage_claim: CoverageClaim,
@@ -57,6 +58,7 @@ pub struct SourceReceipt {
     pub schema_version: String,
     pub source_sha256: String,
     pub byte_length: u64,
+    #[serde(serialize_with = "crate::serialize_timestamp")]
     pub observed_at: Timestamp,
     pub source_copy_id: String,
     pub message_candidate_id: String,

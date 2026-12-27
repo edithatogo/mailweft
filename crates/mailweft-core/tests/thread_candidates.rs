@@ -4,7 +4,7 @@ use mailweft_core::{SourceInput, convert_batch};
 const ROOT: &[u8] =
     b"From: a@example.invalid\r\nMessage-ID: <root@example.invalid>\r\nSubject: Base\r\n\r\nBase";
 const CHILD: &[u8] = b"From: b@example.invalid\r\nMessage-ID: <child@example.invalid>\r\nIn-Reply-To: <root@example.invalid>\r\nReferences: <root@example.invalid>\r\nSubject: Re: Base\r\n\r\nReply";
-fn at() -> chrono::Timestamp {
+fn at() -> Timestamp {
     "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap()
 }
 fn source<'a>(raw: &'a [u8], id: &'a str) -> SourceInput<'a> {

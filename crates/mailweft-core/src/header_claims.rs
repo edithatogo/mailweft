@@ -110,7 +110,7 @@ pub(crate) fn add_claims(
                 .and_then(|date| Timestamp::from_second(date.to_timestamp()).ok());
             if let Some(claimed) = claimed {
                 status(attrs, "date_claim_status", "parsed");
-                status(attrs, "claimed_date_utc", &claimed.to_string());
+                status(attrs, "claimed_date_utc", &crate::utc_with_offset(claimed));
             } else {
                 status(attrs, "date_claim_status", "malformed");
             }

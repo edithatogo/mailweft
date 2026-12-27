@@ -3,7 +3,7 @@ use mailweft_core::{SourceInput, convert_batch};
 
 const RAW: &[u8] =
     b"From: a@example.invalid\r\nTo: b@example.invalid\r\nSubject: test\r\n\r\nhello";
-fn at() -> chrono::Timestamp {
+fn at() -> Timestamp {
     "2026-11-09T00:00:00Z".parse::<Timestamp>().unwrap()
 }
 

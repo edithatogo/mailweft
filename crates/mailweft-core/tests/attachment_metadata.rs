@@ -2,7 +2,7 @@ use jiff::Timestamp;
 use mailweft_core::{SourceInput, convert_batch, convert_eml};
 
 const MIME: &[u8] = b"From: a@example.invalid\r\nTo: b@example.invalid\r\nSubject: Report\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"piece\"\r\n\r\n--piece\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nPlease review.\r\n--piece\r\nContent-Type: text/plain; name=\"report.txt\"\r\nContent-Disposition: attachment; filename=\"report.txt\"\r\nContent-Transfer-Encoding: base64\r\n\r\nSEVMTE8=\r\n--piece--\r\n";
-fn at() -> chrono::Timestamp {
+fn at() -> Timestamp {
     "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap()
 }
 

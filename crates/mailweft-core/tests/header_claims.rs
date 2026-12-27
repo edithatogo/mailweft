@@ -1,7 +1,7 @@
 use jiff::Timestamp;
 use mailweft_core::convert_eml;
 
-fn observed() -> chrono::Timestamp {
+fn observed() -> Timestamp {
     "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap()
 }
 const RAW: &[u8] = b"From: alice@example.invalid\r\nTo: bob@example.invalid\r\nDate: Sun, 08 Nov 2026 20:30:00 -0500\r\nMessage-ID: <a1@example.invalid>\r\nIn-Reply-To: <root@example.invalid>\r\nReferences: <first@example.invalid> <root@example.invalid>\r\nSubject: Re: Review\r\n\r\nI will review.\r\n";
