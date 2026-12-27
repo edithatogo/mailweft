@@ -38,7 +38,7 @@ pub fn convert(inputs: &[RawEmail], c: &Config) -> Result<Conversion, Error> {
         // Reject conflicting representations rather than letting input order choose one.
         let fingerprint = (
             message.source_sha256.clone(),
-            message.observed_at.to_rfc3339(),
+            message.observed_at.to_string(),
             message.source_kind.clone(),
         );
         let ref_id = c.id("source", &[input.source_ref.as_bytes()]);
