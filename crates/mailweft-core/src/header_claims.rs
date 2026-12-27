@@ -107,7 +107,7 @@ pub(crate) fn add_claims(
             let claimed = message
                 .date()
                 .filter(|date| date.is_valid())
-                .and_then(|date| Utc.timestamp_opt(date.to_timestamp(), 0).single());
+                .and_then(|date| Timestamp::from_second(date.to_timestamp()).ok());
             if let Some(claimed) = claimed {
                 status(attrs, "date_claim_status", "parsed");
                 status(attrs, "claimed_date_utc", &claimed.to_string());
