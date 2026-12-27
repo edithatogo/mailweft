@@ -1,6 +1,9 @@
 # Policy for the existing release-security workflow. New licences need review.
 [advisories]
-ignore = []
+ignore = [
+    # Transitive via process_mining and schemars; chrono is unmaintained with no upstream replacement yet.
+    "RUSTSEC-2026-0543",
+]
 
 [licenses]
 confidence-threshold = 0.8
