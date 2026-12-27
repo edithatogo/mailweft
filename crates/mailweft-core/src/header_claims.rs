@@ -1,7 +1,7 @@
 //! Email header *claims*, distinct from independently observed source acquisition.
 //! Identifiers are represented as non-reversible, deterministic opaque objects.
 use crate::{Attribute, AttributeType, Object, Relationship, identity};
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mail_parser::Message;
 use std::collections::BTreeMap;
 
@@ -107,10 +107,10 @@ pub(crate) fn add_claims(
             let claimed = message
                 .date()
                 .filter(|date| date.is_valid())
-                .and_then(|date| Utc.timestamp_opt(date.to_timestamp(), 0).single());
+                .and_then(|date| Timestamp::from_second(date.to_timestamp()).ok());
             if let Some(claimed) = claimed {
                 status(attrs, "date_claim_status", "parsed");
-                status(attrs, "claimed_date_utc", &claimed.to_rfc3339());
+                status(attrs, "claimed_date_utc", &crate::utc_with_offset(claimed));
             } else {
                 status(attrs, "date_claim_status", "malformed");
             }

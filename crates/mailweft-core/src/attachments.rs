@@ -3,11 +3,11 @@
 //! The parser owns MIME interpretation; this module never decodes, executes,
 //! renders, follows external links or writes attachment payloads.
 use crate::{Object, ObjectAttribute, Relationship, identity};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use mail_parser::Message;
 use std::collections::BTreeMap;
 
-fn add_attribute(attrs: &mut Vec<ObjectAttribute>, name: &str, value: String, at: DateTime<Utc>) {
+fn add_attribute(attrs: &mut Vec<ObjectAttribute>, name: &str, value: String, at: Timestamp) {
     attrs.push(ObjectAttribute {
         name: name.to_owned(),
         time: at,
@@ -21,7 +21,7 @@ fn add_attribute(attrs: &mut Vec<ObjectAttribute>, name: &str, value: String, at
 pub(crate) fn add_attachment_metadata(
     message: &Message<'_>,
     message_candidate_id: &str,
-    observed_at: DateTime<Utc>,
+    observed_at: Timestamp,
     event_links: &mut Vec<Relationship>,
     objects: &mut BTreeMap<String, Object>,
 ) -> usize {

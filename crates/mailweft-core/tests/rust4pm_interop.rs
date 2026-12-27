@@ -1,5 +1,5 @@
 #![cfg(feature = "rust4pm-validation")]
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::convert_eml;
 use process_mining::{Importable, OCEL};
 use std::io::Write;
@@ -7,7 +7,7 @@ use std::io::Write;
 #[test]
 fn rust4pm_imports_exported_ocel_with_roles_and_objects() {
     let raw = b"From: a@example.invalid\r\nTo: b@example.invalid\r\nCc: c@example.invalid\r\nDate: Mon, 09 Nov 2026 11:02:03 +1000\r\nSubject: Action\r\n\r\nPlease review.\r\n";
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 1, 2, 3).unwrap();
+    let at = "2026-11-09T01:02:03Z".parse::<Timestamp>().unwrap();
     let conversion = convert_eml(raw, "fixture/copy", at).unwrap();
     let mut file = tempfile::Builder::new().suffix(".json").tempfile().unwrap();
     serde_json::to_writer(&mut file, &conversion.log).unwrap();
@@ -27,7 +27,7 @@ fn rust4pm_imports_exported_ocel_with_roles_and_objects() {
 fn rust4pm_imports_two_copy_events_with_merged_message_relationships() {
     use mailweft_core::{SourceInput, convert_batch};
     let raw = b"From: a@example.invalid\r\nTo: b@example.invalid\r\nSubject: Sample\r\n\r\nhello";
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 1, 2, 3).unwrap();
+    let at = "2026-11-09T01:02:03Z".parse::<Timestamp>().unwrap();
     let sources = [
         SourceInput {
             raw,
@@ -52,7 +52,7 @@ fn rust4pm_imports_two_copy_events_with_merged_message_relationships() {
 #[test]
 fn rust4pm_import_preserves_claimed_header_attributes_and_reference_qualifiers() {
     let raw = b"From: a@example.invalid\r\nDate: Sun, 08 Nov 2026 20:30:00 -0500\r\nMessage-ID: <child@example.invalid>\r\nIn-Reply-To: <parent@example.invalid>\r\nReferences: <root@example.invalid> <parent@example.invalid>\r\n\r\nBody";
-    let observed = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let observed = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     let conversion = convert_eml(raw, "held/1", observed).unwrap();
     let mut file = tempfile::Builder::new().suffix(".json").tempfile().unwrap();
     serde_json::to_writer(&mut file, &conversion.log).unwrap();
@@ -73,7 +73,7 @@ fn rust4pm_import_preserves_claimed_header_attributes_and_reference_qualifiers()
 #[test]
 fn rust4pm_imports_time_qualified_attachment_object_attributes() {
     let raw = b"From: a@example.invalid\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"x\"\r\n\r\n--x\r\nContent-Type: text/plain\r\n\r\nHello\r\n--x\r\nContent-Type: text/plain; name=\"report.txt\"\r\nContent-Disposition: attachment; filename=\"report.txt\"\r\nContent-Transfer-Encoding: base64\r\n\r\nSEVMTE8=\r\n--x--\r\n";
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let at = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     let conversion = convert_eml(raw, "copy", at).unwrap();
     let mut file = tempfile::Builder::new().suffix(".json").tempfile().unwrap();
     serde_json::to_writer(&mut file, &conversion.log).unwrap();
@@ -107,7 +107,7 @@ fn rust4pm_preserves_candidate_reply_object_links() {
     use mailweft_core::{SourceInput, convert_batch};
     let root = b"From: a@example.invalid\r\nMessage-ID: <root@example.invalid>\r\n\r\nRoot";
     let child = b"From: b@example.invalid\r\nMessage-ID: <child@example.invalid>\r\nIn-Reply-To: <root@example.invalid>\r\n\r\nReply";
-    let observed = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let observed = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     let sources = [
         SourceInput {
             raw: root,

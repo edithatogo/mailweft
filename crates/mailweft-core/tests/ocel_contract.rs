@@ -1,9 +1,9 @@
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::{Ocel, convert_eml, ocel_validate::validate_ocel};
 
 const MIME: &[u8] = b"From: a@example.invalid\r\nTo: b@example.invalid\r\nMessage-ID: <a@example.invalid>\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"part\"\r\n\r\n--part\r\nContent-Type: text/plain\r\n\r\nHello\r\n--part\r\nContent-Type: text/plain; name=\"report.txt\"\r\nContent-Disposition: attachment; filename=\"report.txt\"\r\nContent-Transfer-Encoding: base64\r\n\r\nSEVMTE8=\r\n--part--\r\n";
 fn sample() -> Ocel {
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let at = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     convert_eml(MIME, "custodian", at).unwrap().log
 }
 fn codes(log: &Ocel) -> Vec<&'static str> {

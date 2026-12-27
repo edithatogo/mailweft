@@ -1,10 +1,10 @@
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::{convert_eml, ocel_capabilities::capability_report};
 
 #[test]
 fn capability_ledger_is_stable_and_does_not_change_source_ocel() {
     let raw = b"From: a@example.invalid\r\nTo: b@example.invalid\r\nSubject: Evidence\r\n\r\nSynthetic text";
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let at = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     let log = convert_eml(raw, "synthetic/1", at).unwrap().log;
     let before = serde_json::to_vec(&log).unwrap();
     let report = capability_report(&log);
@@ -30,7 +30,7 @@ fn capability_ledger_is_stable_and_does_not_change_source_ocel() {
 #[test]
 fn invalid_ocel_is_not_presented_as_conformant() {
     let raw = b"From: a@example.invalid\r\nSubject: Example\r\n\r\nText";
-    let at = Utc.with_ymd_and_hms(2026, 11, 9, 7, 0, 0).unwrap();
+    let at = "2026-11-09T07:00:00Z".parse::<Timestamp>().unwrap();
     let mut log = convert_eml(raw, "synthetic/1", at).unwrap().log;
     log.events[0].relationships[0].object_id = "absent".into();
     let report = capability_report(&log);

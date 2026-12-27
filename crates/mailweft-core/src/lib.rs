@@ -15,7 +15,7 @@ pub use zones::{
     TextPartEvidence, ZoneKind, inspect_body_zones,
 };
 
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use mail_parser::{AddressList, MessageParser};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -57,7 +57,8 @@ pub struct Attribute {
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
 pub struct ObjectAttribute {
     pub name: String,
-    pub time: DateTime<Utc>,
+    #[serde(serialize_with = "serialize_timestamp")]
+    pub time: Timestamp,
     pub value: String,
 }
 
@@ -82,7 +83,8 @@ pub struct Event {
     pub id: String,
     #[serde(rename = "type")]
     pub event_type: String,
-    pub time: DateTime<Utc>,
+    #[serde(serialize_with = "serialize_timestamp")]
+    pub time: Timestamp,
     pub attributes: Vec<Attribute>,
     pub relationships: Vec<Relationship>,
 }
@@ -117,6 +119,30 @@ pub(crate) fn digest(bytes: &[u8]) -> String {
 
 pub(crate) fn identity(namespace: &str, value: &str) -> String {
     digest(format!("mailweft/v1/{namespace}\0{value}").as_bytes())
+}
+
+// Existing v1 IDs and OCEL JSON use groups of three fractional digits.
+fn timestamp_text(time: Timestamp) -> String {
+    let nanos = time.subsec_nanosecond().unsigned_abs();
+    let precision = match nanos {
+        0 => 0,
+        n if n.is_multiple_of(1_000_000) => 3,
+        n if n.is_multiple_of(1_000) => 6,
+        _ => 9,
+    };
+    format!("{time:.precision$}")
+}
+
+fn serialize_timestamp<S: serde::Serializer>(
+    time: &Timestamp,
+    serializer: S,
+) -> Result<S::Ok, S::Error> {
+    serializer.serialize_str(&timestamp_text(*time))
+}
+
+// The observation ID and the claimed Date attribute use an explicit UTC offset.
+fn utc_with_offset(time: Timestamp) -> String {
+    timestamp_text(time).replace('Z', "+00:00")
 }
 
 fn push_address_links(
@@ -157,7 +183,7 @@ fn push_address_links(
 pub fn convert_eml(
     raw: &[u8],
     source_id: &str,
-    observed_at: DateTime<Utc>,
+    observed_at: Timestamp,
 ) -> Result<Conversion, Error> {
     if raw.is_empty() || raw.len() > MAX_EML_BYTES {
         return Err(Error::InvalidSource);
@@ -252,7 +278,7 @@ pub fn convert_eml(
         "event_{}",
         identity(
             "source-observation",
-            &format!("{source_copy_id}\\0{}", observed_at.to_rfc3339())
+            &format!("{source_copy_id}\\0{}", utc_with_offset(observed_at))
         )
     );
 

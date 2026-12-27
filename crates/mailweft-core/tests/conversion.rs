@@ -1,10 +1,10 @@
-use chrono::{TimeZone, Utc};
+use jiff::Timestamp;
 use mailweft_core::convert_eml;
 
 const RAW: &[u8] = b"From: Alice <alice@example.invalid>\r\nTo: Bob <bob@example.invalid>\r\nCc: Claire <claire@example.invalid>\r\nBcc: Hidden <hidden@example.invalid>\r\nMessage-ID: <m1@example.invalid>\r\nSubject: Review\r\n\r\nPlease review.\r\n";
 
-fn observed() -> chrono::DateTime<Utc> {
-    Utc.with_ymd_and_hms(2026, 11, 9, 1, 2, 3).unwrap()
+fn observed() -> Timestamp {
+    "2026-11-09T01:02:03Z".parse::<Timestamp>().unwrap()
 }
 
 #[test]
@@ -81,9 +81,38 @@ fn repeated_acquisition_at_new_time_is_a_distinct_observation() {
     let later = convert_eml(
         RAW,
         "mailbox/1",
-        Utc.with_ymd_and_hms(2026, 11, 10, 1, 2, 3).unwrap(),
+        "2026-11-10T01:02:03Z".parse::<Timestamp>().unwrap(),
     )
     .unwrap();
     assert_eq!(first.source_copy_id, later.source_copy_id);
     assert_ne!(first.log.events[0].id, later.log.events[0].id);
+}
+
+#[test]
+fn v1_observation_ids_and_wire_precision_are_stable() {
+    // Original v1 preimages use the literal two-character separator in the event ID.
+    for (time, id) in [
+        (
+            "2026-11-09T01:02:03Z",
+            "event_9b0402f7f3e13d0a281efa34534292670ee6dbe5f032d21ef44c8dd1bc9a5405",
+        ),
+        (
+            "2026-11-09T01:02:03.100Z",
+            "event_4cf6e0d32578325ab8800cd983e400f611190ae66f87e4e6d732724740cec6a1",
+        ),
+        (
+            "2026-11-09T01:02:03.000100Z",
+            "event_1f4037d6f98103008e768dcc5b449816cbba30f02b803b949c4a8c0ac8f61d3c",
+        ),
+        (
+            "2026-11-09T01:02:03.000000100Z",
+            "event_45b9e5369207a41e849ef4acc8b2ceecd801093815f6439d927f44771f8712b4",
+        ),
+    ] {
+        let at = time.parse::<Timestamp>().unwrap();
+        let result = convert_eml(RAW, "mailbox/1", at).unwrap();
+        let event = &result.log.events[0];
+        assert_eq!(event.id, id);
+        assert_eq!(serde_json::to_value(event).unwrap()["time"], time);
+    }
 }

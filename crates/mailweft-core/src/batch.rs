@@ -1,13 +1,13 @@
 //! Deterministic multi-message OCEL assembly. Do not turn copy counts into message counts.
 use crate::{Error, Event, Object, Ocel, Relationship, convert_eml};
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
 
 #[derive(Clone, Debug)]
 pub struct SourceInput<'a> {
     pub raw: &'a [u8],
     pub source_id: &'a str,
-    pub observed_at: DateTime<Utc>,
+    pub observed_at: Timestamp,
 }
 
 fn sort_relations(links: &mut Vec<Relationship>) {
