@@ -90,22 +90,23 @@ fn repeated_acquisition_at_new_time_is_a_distinct_observation() {
 
 #[test]
 fn v1_observation_ids_and_wire_precision_are_stable() {
+    // Original v1 preimages use the literal two-character separator in the event ID.
     for (time, id) in [
         (
             "2026-11-09T01:02:03Z",
-            "event_798a84a9ad27b8afc0de7cc8e69560134741b9da543531a4058190ce0ac9d879",
+            "event_9b0402f7f3e13d0a281efa34534292670ee6dbe5f032d21ef44c8dd1bc9a5405",
         ),
         (
             "2026-11-09T01:02:03.100Z",
-            "event_97999ec93f9330a6f27715cee1b0d7d8d287433c172fda246b2eff96c686aa01",
+            "event_4cf6e0d32578325ab8800cd983e400f611190ae66f87e4e6d732724740cec6a1",
         ),
         (
             "2026-11-09T01:02:03.000100Z",
-            "event_5949577743f4489c5f8cace7e15b88f1e0fe259ec1e6164e9c237c2f98747b81",
+            "event_1f4037d6f98103008e768dcc5b449816cbba30f02b803b949c4a8c0ac8f61d3c",
         ),
         (
             "2026-11-09T01:02:03.000000100Z",
-            "event_9a990803bf9cb34deeda8ed796fca40a2e89baf6bfdd01c472622761fdc78594",
+            "event_45b9e5369207a41e849ef4acc8b2ceecd801093815f6439d927f44771f8712b4",
         ),
     ] {
         let at = time.parse::<Timestamp>().unwrap();
